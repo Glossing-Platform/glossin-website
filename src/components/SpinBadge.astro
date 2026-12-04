@@ -1,0 +1,15 @@
+---
+// A slowly spinning circular badge with a waving hand in the middle. Decorative: its words are said elsewhere.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const id = `ring-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class="spin-badge" aria-hidden="true">
+  <svg class="ring" viewBox="0 0 132 132">
+    <defs><path id={id} d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" /></defs>
+    <text><textPath href={`#${id}`}>{text}</textPath></text>
+  </svg>
+  <span class="core"><svg viewBox="0 0 24 24"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.5-1.7L7 13" /></svg></span>
+</div>

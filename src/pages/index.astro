@@ -6,6 +6,8 @@ import Framed from "../components/Framed.astro";
 import StoryShelf from "../components/StoryShelf.astro";
 import ReaderDemo from "../components/ReaderDemo.astro";
 import InsideTour from "../components/InsideTour.astro";
+import Ticker from "../components/Ticker.astro";
+import SpinBadge from "../components/SpinBadge.astro";
 import { SIGNED_VIDEOS, STORY_COUNT } from "../lib/site";
 import { u } from "../lib/url";
 
@@ -20,6 +22,7 @@ const quiz = [
   <Hero
     eyebrow="For hearing and Deaf families"
     title="Every book signed. Every child reading."
+    mark="signed"
     lede={`GLOSSIN's ${STORY_COUNT} leveled stories teach children to read, and every one is getting its own American Sign Language edition, signed by a Deaf storyteller, with captions. Hearing families read in English and are warmly invited to learn ASL along the way.`}
     video={SIGNED_VIDEOS.welcome}
     videoLabel="Welcome to GLOSSIN, in ASL"
@@ -35,6 +38,8 @@ const quiz = [
   />
 
   <StoryShelf />
+
+  <Ticker words={["Read", "Sign", "Shine", "Repeat"]} tone="var(--gold)" ink="var(--ink)" dot="var(--hibiscus)" />
 
   <section class="band explainer">
     <div class="inner">
@@ -72,6 +77,7 @@ const quiz = [
         </ul>
       </div>
       <div class="explainer-side">
+        <SpinBadge text="FREE FOREVER • NO CARD NEEDED • FREE FOREVER • " />
         <Framed video={SIGNED_VIDEOS.families} label="How a story works, in ASL" />
         <div class="explainer-offer">
           <div class="offer-lead">
@@ -131,7 +137,7 @@ const quiz = [
   <Band eyebrow="What's in it for you" title="What changes for your family.">
     <ul class="tiles">
       <li>
-        <strong class="tile-value">{STORY_COUNT}</strong>
+        <strong class="tile-value" data-count={STORY_COUNT}>{STORY_COUNT}</strong>
         <h3>Stories, each getting ASL</h3>
         <p>Leveled stories, every one with its own ASL translation by a Deaf storyteller.</p>
         <p class="more"><a href={u("/families")}>How reading works →</a></p>
@@ -188,6 +194,8 @@ const quiz = [
       <li><span class="num" aria-hidden="true">4</span><h3>You see where things stand</h3><p>Level, skills and the next step in plain words, with a summary to share.</p></li>
     </ol>
   </Band>
+
+  <Ticker alt words={["Deaf and hearing", "Signed in ASL", "Every child reading", "Made with love"]} tone="var(--hibiscus)" dot="var(--gold)" />
 
   <section class="band closing">
     <div class="inner">

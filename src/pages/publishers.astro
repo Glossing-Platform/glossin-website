@@ -5,12 +5,15 @@ import Band from "../components/Band.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { SIGNED_VIDEOS, PRODUCTION_STEPS } from "../lib/site";
 import { u } from "../lib/url";
+import Conveyor from "../components/Conveyor.astro";
+import Ticker from "../components/Ticker.astro";
 ---
 <Base title="For publishers and authors" description="Give your children's books an ASL edition, produced and approved by Deaf people, for hearing and Deaf families.">
   <Hero
     tone="hero-fin"
     eyebrow="Publishers and authors"
     title="Your books, signed in ASL."
+    mark="ASL"
     lede="We turn children's books into ASL editions, signed by Deaf storytellers and approved by Deaf reviewers. They reach Deaf families and the hearing families learning to sign with them."
     video={SIGNED_VIDEOS.publishers}
     videoLabel="ASL editions, in ASL"
@@ -18,12 +21,15 @@ import { u } from "../lib/url";
   />
 
   <Band eyebrow="How it works" title="Nine steps from your book to its ASL edition." intro="Nothing reaches a child until our Deaf experts approve it.">
-    <ol class="steps count-3">
+    <Conveyor />
+    <ol class="steps count-3" style="margin-top:1.5rem">
       {PRODUCTION_STEPS.map(([name, detail], i) => (
         <li><span class="num" aria-hidden="true">{i + 1}</span><h3>{name}</h3><p>{detail}</p></li>
       ))}
     </ol>
   </Band>
+
+  <Ticker alt words={["Your story", "Signed", "Captioned", "Shared"]} tone="var(--sunset)" ink="var(--ink)" dot="var(--palm)" />
 
   <Band tone="tint-mint" eyebrow="Rights and money" title="You keep what you bring.">
     <ul class="cards cols-2">

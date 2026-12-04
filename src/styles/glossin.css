@@ -284,7 +284,7 @@
 }
 
 /* ---------- See it work: the animated reader ---------- */
-.demo-panel {
+.see-panel {
   background: radial-gradient(circle at 80% 10%, #1a9454 0%, #0b3d26 55%, #072a1a 100%);
   border-radius: 28px;
   padding: clamp(1.25rem, 3vw, 2.5rem);
@@ -296,7 +296,7 @@
   position: relative;
   overflow: hidden;
 }
-.demo-panel .rhythm {
+.see-panel .rhythm {
   position: absolute;
   inset: 0 0 auto 0;
 }
@@ -659,7 +659,7 @@
 }
 
 @media (max-width: 760px) {
-  .demo-panel {
+  .see-panel {
     grid-template-columns: minmax(0, 1fr);
   }
   .demo-signer {

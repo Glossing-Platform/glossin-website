@@ -4,6 +4,7 @@ import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { PLANS } from "../lib/site";
+import SpinBadge from "../components/SpinBadge.astro";
 ---
 <Base title="Plans" description="GLOSSIN plans: Free, Review at $10 a month, and Review + Live at $20 a month.">
   <Hero
@@ -11,9 +12,12 @@ import { PLANS } from "../lib/site";
     eyebrow="Plans"
     title="Start free. Add a person when you're ready."
     lede="Every plan includes every signed story. The paid plans add a GLOSSIN teacher or tutor reviewing your child's readings."
+    mark="free"
+    calm
   />
 
   <Band eyebrow="Compare" title="Three plans, in plain words.">
+    <div class="plans-badge"><SpinBadge text="FREE FOREVER • NO CARD NEEDED • FREE FOREVER • " /></div>
     <ul class="cards">
       {PLANS.map((plan) => (
         <li class:list={{ "plan-featured": plan.highlight }}>

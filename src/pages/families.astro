@@ -4,17 +4,24 @@ import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import { SIGNED_VIDEOS } from "../lib/site";
 import { u } from "../lib/url";
+import DayTimeline from "../components/DayTimeline.astro";
+import Ticker from "../components/Ticker.astro";
 ---
 <Base title="For families" description="How GLOSSIN works for hearing and Deaf families: leveled stories signed in ASL, a step-by-step reading path, and people who review every reading.">
   <Hero
     tone="hero-health"
     eyebrow="For families"
     title="Fifteen to thirty minutes a day, at your child's level."
+    mark="level"
     lede="GLOSSIN works for hearing and Deaf families. Deaf children read with ASL from the first page. Hearing children read in English, and learning ASL is optional and highly encouraged."
     video={SIGNED_VIDEOS.families}
     videoLabel="GLOSSIN for families, in ASL"
     actions={[{ href: u("/plans/#start"), label: "Start free" }, { href: u("/plans"), label: "See the plans" }]}
   />
+
+  <Band tone="tint-sun" eyebrow="A day on GLOSSIN" title="Short, joyful, every day." intro="Five small moments that add up to a reader.">
+    <DayTimeline />
+  </Band>
 
   <Band eyebrow="Two ways in" title="Made for your family, whichever you are.">
     <ul class="cards audiences cols-2">
@@ -57,6 +64,8 @@ import { u } from "../lib/url";
       <li><strong>Messages</strong> with your GLOSSIN teacher or tutor, including ASL video</li>
     </ul>
   </Band>
+
+  <Ticker words={["Read together", "Sign together", "Grow together"]} tone="var(--gold)" ink="var(--ink)" dot="var(--hibiscus)" />
 
   <Band tone="band-dark" eyebrow="Children's safety" title="Built so children are never alone with a stranger.">
     <ul class="checklist">

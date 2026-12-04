@@ -4,12 +4,14 @@ import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import { SIGNED_VIDEOS } from "../lib/site";
 import { u } from "../lib/url";
+import HandCapture from "../components/HandCapture.astro";
 ---
 <Base title="Capture days" description="Community capture days at Johnson County Community College: Deaf signers help build an open, Deaf-led ASL resource.">
   <Hero
     tone="hero-health"
     eyebrow="Community capture days · planned"
     title="Help build an open ASL resource, led by Deaf signers."
+    mark="open"
     lede="We're planning community days in the Johnson County Community College motion-capture studio, with native Deaf signers and ASL students from JCCC and the University of Kansas."
     video={SIGNED_VIDEOS.captureDays}
     videoLabel="Capture days, in ASL"
@@ -17,12 +19,15 @@ import { u } from "../lib/url";
   />
 
   <Band eyebrow="What we'll build together" title="Open, and governed by Deaf people." intro="Released openly under the Apache-2.0 licence, with Deaf people deciding how it's governed.">
+    <div class="capture">
+    <HandCapture />
     <ul class="checklist">
       <li>A fingerspelling database with cultural representation</li>
       <li>Baseline signs, working toward 400,000 captured</li>
       <li>Regional signs, recorded and respected</li>
       <li>A glossing dictionary that explains words for children, adults, people with cognitive disabilities and older adults</li>
     </ul>
+    </div>
   </Band>
 
   <Band tone="tint-sun" eyebrow="Your consent" title="Your signing, your choice.">

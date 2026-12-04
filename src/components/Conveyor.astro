@@ -1,0 +1,22 @@
+---
+// Publishers: a book moves through the nine studio steps; each step lights up, then settles as done.
+import { PRODUCTION_STEPS } from "../lib/site";
+import { u } from "../lib/url";
+const icons = ["✓", "✎", "▤", "●", "CC", "♪", "✋", "★", "↗"];
+const STEP = 1.5;
+---
+<div class="conveyor">
+  <div class="book-line">
+    <img src={u("/stories/k-atlas-the-dog.webp")} alt="Cover of Atlas the Dog" width="76" height="76" loading="lazy" />
+    <div><b>Atlas the Dog</b><br /><span class="muted">One book, nine steps, one ASL edition.</span></div>
+  </div>
+  <div class="conveyor-track" aria-hidden="true"><i></i></div>
+  <ol>
+    {PRODUCTION_STEPS.map(([name], i) => (
+      <li style={`animation-delay:${(i * STEP).toFixed(1)}s`}><span aria-hidden="true">{icons[i]}</span>{name}</li>
+    ))}
+  </ol>
+</div>
+<style>
+  .muted { color: var(--muted); }
+</style>

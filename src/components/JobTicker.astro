@@ -1,0 +1,18 @@
+---
+// Create: example jobs rising through a window, like a live board. Examples only, not real postings.
+const jobs = [
+  ["ASL translation: Greg Swims", "ASL storyteller · 8 pages"],
+  ["Cover art: Play the Drum", "Illustrator · 1 cover"],
+  ["Animate pages: I Fly", "Animator · 7 pages"],
+  ["ASL translation: The Owl at Night", "ASL storyteller · 10 pages"],
+  ["Reading game assets: the pool", "Game designer · 1 set"],
+  ["Launch campaign: signed stories", "Creative designer · 1 campaign"],
+];
+---
+<div class="job-window" role="region" aria-label="Example jobs on the GLOSSIN board">
+  <ul>
+    {[...jobs, ...jobs].map(([title, meta], i) => (
+      <li aria-hidden={i >= jobs.length ? "true" : undefined}><span><b>{title}</b><small>{meta}</small></span><span class="claim">Claim</span></li>
+    ))}
+  </ul>
+</div>

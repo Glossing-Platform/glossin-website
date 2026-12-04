@@ -1,0 +1,26 @@
+---
+// Capture days: a hand drawn as 21 landmark points, the way motion capture and hand-tracking models see a signer.
+const P: [number, number][] = [
+  [100, 204], [72, 186], [52, 164], [40, 142], [30, 120],
+  [74, 124], [68, 92], [64, 70], [60, 48],
+  [100, 118], [100, 82], [100, 58], [100, 34],
+  [124, 122], [130, 90], [134, 68], [138, 48],
+  [146, 132], [158, 108], [166, 92], [174, 76],
+];
+const E: [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [0, 17], [17, 18], [18, 19], [19, 20],
+];
+const tips = new Set([4, 8, 12, 16, 20]);
+---
+<figure class="hand-rig" aria-label="Illustration: a hand drawn as 21 tracked points">
+  <svg viewBox="0 0 200 230" aria-hidden="true">
+    {E.map(([a, b], i) => (
+      <line x1={P[a][0]} y1={P[a][1]} x2={P[b][0]} y2={P[b][1]} style={`animation-delay:${(i * 0.12).toFixed(2)}s`} />
+    ))}
+    {P.map(([x, y], i) => (
+      <circle cx={x} cy={y} r={tips.has(i) ? 5.5 : 4.5} class={tips.has(i) ? "tip" : undefined} style={`animation-delay:${(i * 0.11).toFixed(2)}s`} />
+    ))}
+  </svg>
+  <span class="readout" aria-hidden="true">21 points · adults only</span>
+</figure>

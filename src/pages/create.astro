@@ -5,12 +5,16 @@ import Band from "../components/Band.astro";
 import FormLink from "../components/FormLink.astro";
 import { SIGNED_VIDEOS, GOOGLE_FORMS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
 import { u } from "../lib/url";
+import Roles from "../components/Roles.astro";
+import JobTicker from "../components/JobTicker.astro";
+import Ticker from "../components/Ticker.astro";
 ---
 <Base title="Create with us" description="Paid, credited work for ASL storytellers, illustrators, designers, game makers and animators helping hearing and Deaf children read.">
   <Hero
     tone="hero-dark"
     eyebrow="Create with GLOSSIN"
     title="Bring children's books to life in ASL."
+    mark="life"
     lede={`Every one of GLOSSIN's ${STORY_COUNT} stories is getting an ASL translation. We need Deaf storytellers and creative people to help, and every job is paid and credited.`}
     video={SIGNED_VIDEOS.create}
     videoLabel="Create with GLOSSIN, in ASL"
@@ -18,21 +22,22 @@ import { u } from "../lib/url";
   />
 
   <Band eyebrow="Who we're looking for" title="Five ways to help.">
-    <ul class="cards">
-      {ROLES.map((role) => (
-        <li><h3>{role.name}</h3><p>{role.blurb}</p></li>
-      ))}
-    </ul>
+    <Roles />
   </Band>
 
   <Band tone="tint-sun" eyebrow="How it works" title="Apply once, then claim paid jobs.">
-    <ol class="steps count-4">
+    <div class="how-grid">
+    <ol class="steps count-2">
       <li><span class="num" aria-hidden="true">1</span><h3>Apply</h3><p>A short form, about five minutes.</p></li>
       <li><span class="num" aria-hidden="true">2</span><h3>Our team reviews it</h3><p>Your sample or portfolio, references and certifications. Anyone whose work children see also has a background check.</p></li>
       <li><span class="num" aria-hidden="true">3</span><h3>Your profile goes live</h3><p>Inside GLOSSIN, so our team can match you with work.</p></li>
       <li><span class="num" aria-hidden="true">4</span><h3>Claim paid jobs</h3><p>From the GLOSSIN job board, or take ones we assign to you.</p></li>
     </ol>
+    <div><p class="note" style="margin:0 0 .5rem">Example jobs on the board</p><JobTicker /></div>
+    </div>
   </Band>
+
+  <Ticker words={["Storytellers", "Illustrators", "Designers", "Game makers", "Animators"]} tone="var(--hibiscus)" dot="var(--gold)" />
 
   <Band eyebrow="Your work, your choices" title="Credited, paid, and your consent item by item.">
     <ul class="checklist">

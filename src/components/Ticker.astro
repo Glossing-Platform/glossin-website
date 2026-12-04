@@ -1,0 +1,17 @@
+---
+// A big scrolling word band in Fraunces. Words are listed twice for a seamless loop; the copy is hidden from
+// screen readers, and the band is decorative, so it isn't announced at all.
+interface Props {
+  words: string[];
+  tone?: string;
+  ink?: string;
+  dot?: string;
+  alt?: boolean;
+}
+const { words, tone = "var(--palm)", ink = "#ffffff", dot = "var(--gold)", alt = false } = Astro.props;
+---
+<div class:list={["ticker", { alt }]} style={`--tone:${tone};--tone-ink:${ink};--tone-dot:${dot}`} aria-hidden="true">
+  <ul>
+    {[...words, ...words, ...words, ...words].map((w) => <li>{w}</li>)}
+  </ul>
+</div>
