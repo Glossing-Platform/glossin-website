@@ -14,7 +14,7 @@
   text-align: center;
   background: radial-gradient(circle at 50% 35%, #9c1149 0%, #4a0d2b 72%);
 }
-.signer-soon svg {
+.signer-soon > svg {
   width: 56px;
   height: 56px;
   fill: none;
@@ -45,7 +45,7 @@
   padding: 0;
   justify-content: center;
 }
-.signer-soon.compact svg {
+.signer-soon.compact > svg {
   width: 34px;
   height: 34px;
   margin: 0;

@@ -1,0 +1,127 @@
+---
+// The GLOSSIN owl: the founder's mascot (round glasses, graduation cap, pink cheeks, star belly), redrawn from the
+// app's Owl.tsx shapes in its "Sunshine" colours. On the website it holds every signer's place until a Deaf signer
+// records. It bobs, blinks, waves hello and twinkles; it never makes signs, so it can't be mistaken for ASL.
+interface Props {
+  /** Head and shoulders only, for the round Ask-in-ASL bubble. */
+  face?: boolean;
+  label?: string;
+}
+const { face = false, label } = Astro.props;
+const C = {
+  head: "#FFD34E", body: "#FFD34E", belly: "#FFF1A8", wing: "#FF9A3D", cap: "#FF9A3D",
+  cheek: "#F39AD6", beak: "#FF8A1F", beakShade: "#D46A00", feet: "#FF8A1F", frame: "#4A4A4C", white: "#FFFFFF",
+};
+const HEAD = "M150 330 C128 200 158 100 228 48 L240 118 C252 92 266 76 283 65 C310 150 390 192 470 192 C590 192 690 165 730 115 C790 210 815 320 805 420 C790 540 650 592 465 592 C280 592 140 540 125 420 C118 380 135 350 150 330 Z";
+const EYES = [
+  { white: [300, 395], pupil: [318, 393], shine: [337, 368], notch: "M262 440 L290 418 L292 450 Z", lens: [265, 395], cheek: [220, 517] },
+  { white: [630, 395], pupil: [612, 393], shine: [631, 368], notch: "M668 440 L640 418 L638 450 Z", lens: [660, 395], cheek: [710, 517] },
+];
+const star = (x: number, y: number, r: number) =>
+  "M" + Array.from({ length: 10 }, (_, i) => {
+    const rad = i % 2 ? r * 0.45 : r;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    return `${(x + rad * Math.cos(a)).toFixed(1)} ${(y + rad * Math.sin(a)).toFixed(1)}`;
+  }).join(" L") + " Z";
+const view = face ? "100 30 740 600" : "30 0 880 830";
+---
+<svg class:list={["owl", { "owl-face": face }]} viewBox={view} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <g class="owl-bob">
+    <path class="owl-wing-l" d="M335 628 C282 640 232 680 218 724 C232 734 246 726 254 714 C260 732 278 734 286 720 C294 736 314 732 318 714 C328 690 336 660 335 628 Z" fill={C.wing} />
+    <path class="owl-wing-r" d="M595 628 C648 640 698 680 712 724 C698 734 684 726 676 714 C670 732 652 734 644 720 C636 736 616 732 612 714 C602 690 594 660 595 628 Z" fill={C.wing} />
+    <ellipse cx="465" cy="635" rx="165" ry="158" fill={C.body} />
+    <path d={HEAD} fill={C.head} />
+    <ellipse cx="463" cy="682" rx="55" ry="70" fill={C.belly} />
+    {[[447, 650, 17], [492, 682, 22], [446, 714, 16]].map(([x, y, r], i) => (
+      <path class="owl-star" d={star(x, y, r)} fill={C.white} style={`animation-delay:${i * 0.5}s`} />
+    ))}
+    {[392, 512].map((x) => [0, 20, 40].map((dx) => <ellipse cx={x + dx} cy="782" rx="13" ry="22" fill={C.feet} />))}
+    <g class="owl-cap">
+      <path d="M418 160 L522 172 L515 218 Q470 230 418 216 Z" fill={C.frame} />
+      <path d="M365 135 L474 113 L573 155 L482 190 Z" fill={C.cap} />
+    </g>
+    {EYES.map((e) => (
+      <g class="owl-eye">
+        <circle cx={e.white[0]} cy={e.white[1]} r="145" fill={C.white} />
+        <g class="owl-pupil">
+          <circle cx={e.pupil[0]} cy={e.pupil[1]} r="73" fill={C.frame} />
+          <path d={e.notch} fill={C.white} />
+          <circle cx={e.shine[0]} cy={e.shine[1]} r="23" fill={C.white} />
+        </g>
+      </g>
+    ))}
+    {EYES.map((e) => <circle cx={e.cheek[0]} cy={e.cheek[1]} r="46" fill={C.cheek} />)}
+    <g fill="none" stroke={C.frame} stroke-width="34">
+      {EYES.map((e) => <circle cx={e.lens[0]} cy={e.lens[1]} r="183" />)}
+    </g>
+    <path d="M470 488 L512 478 L506 546 Z" fill={C.beakShade} />
+    <path d="M408 463 L468 436 L512 478 L440 563 Z" fill={C.beak} stroke={C.beak} stroke-width="6" stroke-linejoin="round" />
+  </g>
+</svg>
+
+<style>
+  .owl {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .owl * {
+    transform-box: fill-box;
+  }
+  .owl-bob {
+    transform-origin: 50% 100%;
+    animation: owl-bob 3.2s ease-in-out infinite;
+  }
+  .owl-wing-r {
+    transform-origin: 0% 0%;
+    animation: owl-wave 2.4s ease-in-out infinite;
+  }
+  .owl-eye {
+    transform-origin: 50% 50%;
+    animation: owl-blink 4.2s linear infinite;
+  }
+  .owl-pupil {
+    animation: owl-look 7s ease-in-out infinite;
+  }
+  .owl-star {
+    transform-origin: 50% 50%;
+    animation: owl-twinkle 2.4s ease-in-out infinite;
+  }
+  .owl-cap {
+    transform-origin: 50% 100%;
+    animation: owl-cap 3.2s ease-in-out infinite;
+  }
+  @keyframes owl-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes owl-wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    70% { transform: rotate(-40deg); }
+    80% { transform: rotate(-15deg); }
+    90% { transform: rotate(-40deg); }
+  }
+  @keyframes owl-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.08); }
+  }
+  @keyframes owl-look {
+    0%, 30%, 90%, 100% { transform: translate(0, 0); }
+    40%, 55% { transform: translate(-30px, 8px); }
+    65%, 80% { transform: translate(28px, -6px); }
+  }
+  @keyframes owl-twinkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.75; }
+  }
+  @keyframes owl-cap {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-4deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .owl-bob, .owl-wing-r, .owl-eye, .owl-pupil, .owl-star, .owl-cap {
+      animation: none;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@
 // reading order beside the signer's frame. Under reduced motion it rests on page one, fully readable.
 import { DEMO_PAGES } from "../lib/site";
 import { u } from "../lib/url";
+import Owl from "./Owl.astro";
 
 const PAGE_SECONDS = 4;
 ---
@@ -21,7 +22,7 @@ const PAGE_SECONDS = 4;
           <li>Show my teacher</li>
         </ul>
         <div class="demo-signer" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.5-1.7L7 13" /></svg>
+          <span class="owl-slot"><Owl /></span>
           <span>Signed video coming soon</span>
           <span class="demo-controls"><span>Again</span><span>Slow</span><span>Mirror</span></span>
         </div>
