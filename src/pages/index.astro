@@ -1,0 +1,173 @@
+---
+import { u } from "../lib/url";
+import Base from "../layouts/Base.astro";
+import AslVideo from "../components/AslVideo.astro";
+import { STORY_COUNT } from "../lib/site";
+---
+<Base title="GLOSSIN" description="GLOSSIN helps hearing and Deaf children learn to read. Every story is signed in ASL by a Deaf storyteller, with captions.">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <span class="eyebrow">For hearing and Deaf families</span>
+        <h1>Every book signed. Every child reading.</h1>
+        <p class="lead">
+          GLOSSIN helps children learn to read with Eniola Dove's leveled stories. Every story is signed in
+          American Sign Language by a Deaf storyteller, with captions.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={u("/plans#start")}>Start free</a>
+          <a class="btn btn--secondary" href={u("/families")}>How it works</a>
+        </div>
+      </div>
+      <div class="hero__video">
+        <AslVideo
+          title="Welcome to GLOSSIN, in ASL"
+          caption="Welcome to GLOSSIN. Here, every book is signed, and every child can read."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>One library, two ways in</h2>
+      <div class="grid grid--2">
+        <article class="card journey journey--asl">
+          <span class="pill">Deaf families</span>
+          <h3>Reading in your first language</h3>
+          <p>
+            Deaf children read with stories signed in ASL from the very first page. The Owl guide helps in sign
+            and pictures, and progress never depends on speech.
+          </p>
+        </article>
+        <article class="card journey journey--hearing">
+          <span class="pill">Hearing families</span>
+          <h3>Reading in English, with ASL alongside</h3>
+          <p>
+            Hearing children read in English at their level. Learning ASL is optional and highly encouraged: the
+            sign for every new word is one tap away, and families can learn together.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps how">
+        <li>
+          <div>
+            <h3>Pick a book that fits</h3>
+            <p>Children see only stories on or below their grade, from Pre-K to Grade 7, starting with the ones that are just right.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Read it your way</h3>
+            <p>Watch it signed, read along with highlighted words, read it alone, or show your teacher by signing or reading out loud.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>A person, not a computer, reviews it</h3>
+            <p>On the Review plans, Eniola or a GLOSSIN tutor watches each reading and replies by video, with captions.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Grown-ups see where things stand</h3>
+            <p>Level, skills and the next step in plain words, with a summary you can share with a teacher or doctor.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2 stats">
+      <div>
+        <h2>{STORY_COUNT} stories, every one in ASL</h2>
+        <p class="lead">
+          Eniola Dove wrote and leveled these stories to teach children to read. We're translating each one into
+          ASL, signed by Deaf storytellers and approved by Deaf reviewers.
+        </p>
+        <a class="btn btn--secondary" href={u("/create")}>Become a storyteller</a>
+      </div>
+      <ul class="check-list">
+        <li>Her reading path: ABCs, Phonics, Fluency and Think, unlocked in order</li>
+        <li>Rewards earned by reading, never bought</li>
+        <li>Children never message, pay or meet anyone alone</li>
+        <li>Captions on every video; nothing is sound-only</li>
+        <li>Eniola approves every word a child sees</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap grid grid--3">
+      <a class="card link-card" href={u("/publishers")}>
+        <h3>Publishers and authors</h3>
+        <p>Give your books an ASL edition, produced and approved by Deaf people.</p>
+      </a>
+      <a class="card link-card" href={u("/create")}>
+        <h3>Creators</h3>
+        <p>Storytellers, illustrators, designers, game makers and animators: paid, credited work.</p>
+      </a>
+      <a class="card link-card" href={u("/capture-days")}>
+        <h3>Capture days</h3>
+        <p>Help build an open, Deaf-led ASL resource with community days at JCCC.</p>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 56px 0 64px;
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 40px;
+    align-items: center;
+  }
+  .hero__actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .journey {
+    border-top: 6px solid var(--signer);
+  }
+  .journey--hearing {
+    border-top-color: var(--action);
+  }
+  .journey .pill {
+    margin-bottom: 12px;
+  }
+  .how {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 24px;
+  }
+  .how li {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    align-items: center;
+  }
+  .link-card {
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+  }
+  .link-card:hover {
+    border-color: var(--action);
+    color: var(--ink);
+  }
+  .link-card h3 {
+    color: var(--action);
+  }
+</style>

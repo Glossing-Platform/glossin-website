@@ -1,0 +1,88 @@
+---
+import { u } from "../lib/url";
+import Base from "../layouts/Base.astro";
+import { PLANS } from "../lib/site";
+---
+<Base title="Plans" description="GLOSSIN plans: Free, Review at $10 a month, and Review + Live at $20 a month.">
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Plans</span>
+      <h1>Start free. Add a person when you're ready.</h1>
+      <p class="lead">Every plan includes every signed story. The paid plans add Eniola or a GLOSSIN tutor reviewing your child's readings.</p>
+
+      <div class="plans">
+        {PLANS.map((plan) => (
+          <article class:list={["card", "plan", { "plan--highlight": plan.highlight }]} aria-labelledby={`plan-${plan.id}`}>
+            {plan.highlight && <span class="pill plan__tag">Includes video replies</span>}
+            <h2 id={`plan-${plan.id}`} class="plan__name">{plan.name}</h2>
+            <p class="plan__price">
+              <span class="plan__amount">{plan.price}</span>
+              {plan.per && <span class="plan__per">/ {plan.per}</span>}
+            </p>
+            <p class="plan__summary">{plan.summary}</p>
+            <ul class="check-list">
+              {plan.features.map((f) => <li>{f}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="note">Prices in US dollars. Billing terms are published before paid plans open.</p>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="start">
+    <div class="wrap start">
+      <h2>GLOSSIN opens to families soon</h2>
+      <p class="lead">We're finishing the first ASL translations now. Tell us about your family and we'll invite you when it opens. The Free plan never needs a credit card.</p>
+      <a class="btn btn--primary" href={u("/about#contact")}>Ask for an invitation</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    margin-top: 32px;
+    align-items: stretch;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+  .plan--highlight {
+    border: 3px solid var(--action);
+  }
+  .plan__tag {
+    align-self: flex-start;
+  }
+  .plan__name {
+    font-size: 1.6rem;
+    margin: 0;
+  }
+  .plan__price {
+    margin: 0;
+  }
+  .plan__amount {
+    font: 800 2.6rem/1 var(--font-head);
+  }
+  .plan__per {
+    color: var(--ink-muted);
+    margin-left: 4px;
+  }
+  .plan__summary {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .note {
+    margin-top: 16px;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .start {
+    max-width: 760px;
+  }
+</style>

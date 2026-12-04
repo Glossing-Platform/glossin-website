@@ -1,0 +1,37 @@
+---
+// A button to one of the Google Forms. With no link set yet, it says the form opens soon.
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+{href ? (
+  <p class="form-link">
+    <a class="btn btn--solid" href={href} rel="noopener">{label}</a>
+    <span class="form-link__note">Opens in Google Forms</span>
+  </p>
+) : (
+  <p class="form-link">
+    <span class="btn btn--solid form-link__off" aria-disabled="true">{label}</span>
+    <span class="form-link__note">This form opens soon. Please check back.</span>
+  </p>
+)}
+
+<style>
+  .form-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .form-link__note {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .form-link__off {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>

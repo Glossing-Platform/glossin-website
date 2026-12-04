@@ -1,0 +1,55 @@
+---
+import { u } from "../lib/url";
+import Base from "../layouts/Base.astro";
+import AslVideo from "../components/AslVideo.astro";
+---
+<Base title="Capture days" description="Community capture days at Johnson County Community College: Deaf signers help build an open, Deaf-led ASL resource.">
+  <section class="section">
+    <div class="wrap grid grid--2 intro">
+      <div>
+        <span class="eyebrow">Community capture days · planned</span>
+        <h1>Help build an open ASL resource, led by Deaf signers</h1>
+        <p class="lead">
+          We're planning community days in the Johnson County Community College motion-capture studio, with native
+          Deaf signers and ASL students from JCCC and the University of Kansas.
+        </p>
+        <a class="btn btn--primary" href={u("/about#contact")}>Tell me when dates are set</a>
+      </div>
+      <AslVideo title="Capture days, in ASL" caption="Join us to record signs for an open ASL resource that belongs to the community." />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap grid grid--2">
+      <div>
+        <h2>What we'll build together</h2>
+        <ul class="check-list">
+          <li>A fingerspelling database with cultural representation</li>
+          <li>Baseline signs, working toward 400,000 captured</li>
+          <li>Regional signs, recorded and respected</li>
+          <li>A glossing dictionary that explains words for children, adults, people with cognitive disabilities and older adults</li>
+        </ul>
+        <p>It will be released openly under the Apache-2.0 licence, with Deaf people deciding how it's governed.</p>
+      </div>
+      <div>
+        <h2>Your consent, your choice</h2>
+        <ul class="check-list">
+          <li>Adults only; children are never recorded for the dataset</li>
+          <li>You decide separately about research, AI training, open release and avatar likeness</li>
+          <li>Each choice is in writing, and you can change it later, except for copies already released openly</li>
+          <li>Signers are credited</li>
+        </ul>
+        <p class="muted">Dates, pay and studio details will be posted here once JCCC confirms them.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    align-items: center;
+  }
+  .muted {
+    color: var(--ink-muted);
+  }
+</style>

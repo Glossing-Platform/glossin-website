@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import AslVideo from "../components/AslVideo.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { PRODUCTION_STEPS } from "../lib/site";
+---
+<Base title="For publishers and authors" description="Give your children's books an ASL edition, produced and approved by Deaf people, for hearing and Deaf families.">
+  <section class="section">
+    <div class="wrap grid grid--2 intro">
+      <div>
+        <span class="eyebrow">Publishers and authors</span>
+        <h1>Your books, signed in ASL</h1>
+        <p class="lead">
+          We turn children's books into ASL editions, signed by Deaf storytellers and approved by Deaf reviewers.
+          They reach Deaf families and the hearing families learning to sign with them.
+        </p>
+        <a class="btn btn--primary" href="#talk">Start with one title</a>
+      </div>
+      <AslVideo title="For publishers, in ASL" caption="We'd love to give your books an ASL edition. Here's how it works." />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <h2>How a book becomes an ASL edition</h2>
+      <p class="lead">Every book goes through the same nine steps. Nothing reaches a child until Eniola approves it.</p>
+      <ol class="steps nine">
+        {PRODUCTION_STEPS.map(([name, detail]) => (
+          <li><div><strong>{name}.</strong> {detail}</div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <div>
+        <h2>Rights and credit</h2>
+        <ul class="check-list">
+          <li>You keep your text and illustrations; we license them for the ASL edition</li>
+          <li>Text, art, translation and video rights are recorded separately, in writing, before we start</li>
+          <li>Nothing goes live until the rights are confirmed</li>
+          <li>Author, illustrator, publisher and storyteller are credited on every page and listing</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ways to work together</h2>
+        <ul class="check-list">
+          <li><strong>Licence:</strong> we license the title and produce the edition</li>
+          <li><strong>Revenue share:</strong> we share what the edition earns</li>
+          <li><strong>Commission:</strong> you commission an ASL edition for your own channels</li>
+        </ul>
+        <p>Terms are agreed per title. Storytellers and reviewers are always paid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="talk">
+    <div class="wrap talk">
+      <h2>Talk to us about a pilot</h2>
+      <p class="lead">Tell us about one or two titles. We'll reply by email.</p>
+      <ContactForm intro={'In the form, choose "An ASL edition of our books" and tell us about the titles.'} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    align-items: center;
+  }
+  .nine {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    margin-top: 24px;
+  }
+  .talk {
+    max-width: 760px;
+  }
+</style>

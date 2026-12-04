@@ -1,0 +1,20 @@
+{
+  "name": "glossin-website",
+  "private": true,
+  "type": "module",
+  "description": "GLOSSIN public website: reading in English and ASL for hearing and Deaf families.",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "test": "vitest run",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.4",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

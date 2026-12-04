@@ -1,0 +1,73 @@
+---
+import { u } from "../lib/url";
+import Base from "../layouts/Base.astro";
+import AslVideo from "../components/AslVideo.astro";
+---
+<Base title="For families" description="How GLOSSIN works for hearing and Deaf families: leveled stories signed in ASL, Eniola Dove's reading path, and people who review every reading.">
+  <section class="section">
+    <div class="wrap grid grid--2 intro">
+      <div>
+        <span class="eyebrow">For families</span>
+        <h1>Fifteen to thirty minutes a day, at your child's level</h1>
+        <p class="lead">
+          GLOSSIN works for hearing and Deaf families. Deaf children read with ASL from the first page. Hearing
+          children read in English, and learning ASL is optional and highly encouraged.
+        </p>
+        <a class="btn btn--primary" href={u("/plans#start")}>Start free</a>
+      </div>
+      <AslVideo title="For families, in ASL" caption="Here's how GLOSSIN works for your family, one day at a time." />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <h2>What your child does</h2>
+      <div class="grid grid--3">
+        <article class="card">
+          <h3>Reads a story at their level</h3>
+          <p>Only books on or below their grade. Each one is signed by a Deaf storyteller, with captions and the sign for every word a tap away.</p>
+        </article>
+        <article class="card">
+          <h3>Follows Eniola's path</h3>
+          <p>ABCs from her letter workbook, Phonics one section at a time, Sight Words games, Fluency, and Think, which opens after a reading at 90% or more.</p>
+        </article>
+        <article class="card">
+          <h3>Shows a teacher</h3>
+          <p>Your child can sign a story on camera or read it out loud. A person scores it, and your child never needs to speak to move forward.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <div>
+        <h2>What you see</h2>
+        <ul class="check-list">
+          <li><strong>Today and this week:</strong> one short plan, with a coaching card in ASL video, captions and text</li>
+          <li><strong>Where my child stands:</strong> level, skills and next step in plain words</li>
+          <li><strong>A summary to share</strong> with a teacher or doctor</li>
+          <li><strong>Family ASL lessons</strong> (optional for hearing families): meals, bedtime, feelings and safety</li>
+          <li><strong>Messages</strong> with Eniola or your tutor, including ASL video</li>
+        </ul>
+      </div>
+      <div>
+        <h2>How we keep children safe</h2>
+        <ul class="check-list">
+          <li>Children can't message, pay or meet anyone alone</li>
+          <li>A grown-up is present in every live session with a child under 13</li>
+          <li>The camera turns on only after you agree, on a plain-words consent screen</li>
+          <li>A reading video is kept only if you say yes, and it's deleted after review unless you keep it</li>
+          <li>Children's data is never sold or used for advertising</li>
+        </ul>
+        <p><a href={u("/privacy")}>Privacy and children's safety</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    align-items: center;
+  }
+</style>

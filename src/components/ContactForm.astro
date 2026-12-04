@@ -1,0 +1,26 @@
+---
+// Contact for families, schools, publishers, Deaf organizations, researchers and funders.
+// The message itself is collected in a Google Form (see GOOGLE_FORMS in src/lib/site.ts).
+import FormLink from "./FormLink.astro";
+import { GOOGLE_FORMS } from "../lib/site";
+
+interface Props {
+  intro?: string;
+}
+const { intro = "Tell us who you are and what you'd like to talk about. We reply by email." } = Astro.props;
+---
+<div class="card contact-card">
+  <p>{intro}</p>
+  <p class="muted">The form asks for your name, email, organization (optional), what you'd like to talk about, and your message.</p>
+  <FormLink href={GOOGLE_FORMS.contact} label="Send us a message" />
+</div>
+
+<style>
+  .contact-card {
+    display: grid;
+    gap: 6px;
+  }
+  .muted {
+    color: var(--ink-muted);
+  }
+</style>

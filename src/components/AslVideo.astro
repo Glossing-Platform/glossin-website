@@ -1,0 +1,75 @@
+---
+// A signed video with captions. Until a Deaf signer records it, a clearly marked placeholder
+// shows the English it will carry, so no page pretends to have ASL it doesn't have yet.
+interface Props {
+  title: string;
+  caption: string;
+  src?: string;
+  captionsSrc?: string;
+  poster?: string;
+}
+const { title, caption, src, captionsSrc, poster } = Astro.props;
+---
+<figure class="asl">
+  {src ? (
+    <video controls preload="metadata" playsinline poster={poster} aria-label={title}>
+      <source src={src} />
+      {captionsSrc && <track kind="captions" src={captionsSrc} srclang="en" label="English" default />}
+    </video>
+  ) : (
+    <div class="asl__placeholder" role="img" aria-label={`${title}: ASL video coming soon. ${caption}`}>
+      <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V3.5a1.5 1.5 0 0 1 3 0V10M13 10V4.5a1.5 1.5 0 0 1 3 0V11M16 11V7.5a1.5 1.5 0 0 1 3 0V14c0 4-3 7-7 7s-6-2-7.5-5L3 13a1.5 1.5 0 0 1 2.5-1.5L7 13" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="asl__soon">ASL video coming soon, signed by a Deaf storyteller</span>
+      <span class="asl__cc">{caption}</span>
+    </div>
+  )}
+  <figcaption>{title}</figcaption>
+</figure>
+
+<style>
+  .asl {
+    margin: 0;
+  }
+  .asl video,
+  .asl__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    border: 4px solid var(--signer);
+    background: var(--signer-dark);
+    display: block;
+  }
+  .asl__placeholder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--signer-ink);
+    text-align: center;
+    padding: 16px 14px 14px;
+    min-height: 240px;
+  }
+  .asl__placeholder svg {
+    margin-top: auto;
+  }
+  .asl__soon {
+    font-size: 0.95rem;
+  }
+  .asl__cc {
+    margin-top: auto;
+    width: 100%;
+    background: rgba(13, 18, 40, 0.88);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+</style>
