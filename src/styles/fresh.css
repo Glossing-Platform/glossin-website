@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Fresh layer (2026-12-04). Founder: "keep innovating the layout ... still feel some
+   Nclusive old-school template". Loaded last, it moves every page off the inherited template
+   into a Highlife flyer/poster language:
+   - numbered chapters instead of small eyebrow + heading stacks
+   - flyer cards: cocoa outlines and hard offset shadows instead of soft rounded boxes
+   - bands with slanted edges and printed-fabric textures instead of flat pastel stripes
+   - a poster hero: giant type, the signer frame as a tilted flyer, a rhythm ribbon behind it
+   Colors stay Highlife (no blue, no navy). Motion stops under prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  --edge: clamp(24px, 3.6vw, 56px);
+  --outline: 3px solid var(--ink);
+  --pop-1: var(--marigold);
+  --pop-2: var(--signing, #c2185b);
+  --pop-3: var(--action);
+  --pop-4: var(--coral);
+}
+
+/* ---------- Headings: bigger, display face, tighter ---------- */
+.band h2,
+.paper h2,
+.voices h2 {
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  max-width: 20ch;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 7.2vw, 6.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+/* ---------- Eyebrows become tilted sticker tags ---------- */
+.band .eyebrow,
+.hero .eyebrow {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--marigold);
+  transform: rotate(-2deg);
+  letter-spacing: 0.1em;
+}
+.band.band-dark .eyebrow,
+.hero.hero-dark .eyebrow {
+  background: var(--marigold);
+  color: var(--ink);
+}
+.band.tint-sun .eyebrow {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* ---------- Numbered chapters: a big outlined number beside each section head ---------- */
+main {
+  counter-reset: chapter;
+}
+.band .section-head {
+  counter-increment: chapter;
+  max-width: 1040px;
+}
+@media (min-width: 900px) {
+  .band .section-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    align-items: start;
+  }
+  .band .section-head > * {
+    grid-column: 2;
+  }
+  .band .section-head::before {
+    /* Decorative: the "/ ''" alt text keeps the number out of screen readers. */
+    content: counter(chapter, decimal-leading-zero) / "";
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4.5rem, 8vw, 7.5rem);
+    line-height: 0.82;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke;
+  }
+  .band.band-dark .section-head::before {
+    -webkit-text-stroke-color: var(--marigold);
+  }
+}
+
+/* ---------- Bands: slanted edges and fabric textures ---------- */
+.band.tint-sun,
+.band.tint-mint,
+.band.tint-sky,
+.band.band-dark {
+  position: relative;
+  clip-path: polygon(0 var(--edge), 100% 0, 100% calc(100% - var(--edge)), 0 100%);
+  margin-block: calc(var(--edge) * -1);
+  padding-block: calc(clamp(2.75rem, 6vw, 5rem) + var(--edge));
+}
+.band.tint-sun {
+  background: var(--marigold);
+}
+.band.tint-sun a:not(.button) {
+  color: var(--ink);
+}
+.band.tint-mint {
+  background:
+    radial-gradient(circle, rgb(0 112 60 / 0.13) 2px, transparent 2.6px) 0 0 / 22px 22px,
+    var(--band-mint);
+}
+.band.tint-sky {
+  background:
+    repeating-linear-gradient(115deg, rgb(242 107 29 / 0.09) 0 10px, transparent 10px 26px),
+    var(--band-sky);
+}
+/* Keep the slanted bands' content above their neighbours. */
+.band.tint-sun > .inner,
+.band.tint-mint > .inner,
+.band.tint-sky > .inner,
+.band.band-dark > .inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Flyer cards ---------- */
+.cards > li,
+.steps > li {
+  border: var(--outline);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--pop-1);
+  background: var(--surface);
+}
+.cards > li:nth-child(4n + 2),
+.steps > li:nth-child(4n + 2) {
+  box-shadow: 8px 8px 0 var(--pop-2);
+}
+.cards > li:nth-child(4n + 3),
+.steps > li:nth-child(4n + 3) {
+  box-shadow: 8px 8px 0 var(--pop-3);
+}
+.cards > li:nth-child(4n),
+.steps > li:nth-child(4n) {
+  box-shadow: 8px 8px 0 var(--pop-4);
+}
+.cards > li:hover,
+.steps > li:hover {
+  transform: translate(-3px, -3px) rotate(-0.6deg);
+  box-shadow: 12px 12px 0 var(--ink);
+}
+.band.tint-sun .cards > li,
+.band.tint-sun .steps > li {
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.tiles li {
+  border: var(--outline);
+  box-shadow: 8px 8px 0 var(--ink);
+  border-radius: 18px;
+}
+.tiles li:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+.tiles li:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.tiles li:hover {
+  transform: translate(-3px, -4px) rotate(0deg) scale(1.02);
+}
+.tile-value {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4.6vw, 3.6rem);
+}
+
+/* Step numbers: big round stamps that overlap the card's top edge */
+.steps > li {
+  position: relative;
+  padding-top: 2.4rem;
+  margin-top: 1.6rem;
+}
+.steps > li .num {
+  position: absolute;
+  top: -1.6rem;
+  left: 1.25rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: var(--outline);
+  background: var(--marigold);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+.steps > li:nth-child(even) .num {
+  background: var(--signing, #c2185b);
+  color: #ffffff;
+}
+
+/* ---------- Checklists: ruled lines with stamped ticks ---------- */
+.checklist {
+  gap: 0;
+}
+.checklist li {
+  padding-block: 0.95rem;
+  border-top: 2px solid currentColor;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  font-size: 1.08rem;
+}
+.checklist li:last-child {
+  border-bottom: 2px solid currentColor;
+}
+.checklist li::before {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--ink);
+  background: var(--marigold);
+  transform: rotate(-6deg);
+  margin-top: -0.2rem;
+}
+.band-dark .checklist li::before {
+  border-color: var(--marigold);
+  background: var(--marigold);
+}
+
+/* ---------- Stickers: outlined ---------- */
+.stickers li {
+  border: var(--outline);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* ---------- Buttons: outlined with a hard shadow ---------- */
+.button {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.button:hover {
+  border-color: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.hero-dark .button,
+.band-dark .button {
+  box-shadow: 4px 4px 0 var(--marigold);
+}
+
+/* ---------- Poster hero ---------- */
+.hero {
+  background: var(--page);
+}
+.hero::before {
+  /* A printed-paper grain of tiny dots behind the poster. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: radial-gradient(circle, rgb(36 22 18 / 0.07) 1.2px, transparent 1.6px) 0 0 / 18px 18px;
+}
+.hero.hero-dark::before {
+  background: radial-gradient(circle, rgb(255 255 255 / 0.08) 1.2px, transparent 1.6px) 0 0 / 18px 18px;
+}
+.hero-dark {
+  background: var(--royal-deep);
+}
+@media (min-width: 900px) {
+  .hero.with-photo::after {
+    /* The rhythm ribbon runs behind the signer flyer, never behind the words. */
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 52%;
+    right: -6%;
+    top: 58%;
+    height: 96px;
+    background: repeating-linear-gradient(115deg, #00703c 0 22px, #ffc72c 22px 44px, #c2185b 44px 66px, #f26b1d 66px 88px);
+    transform: rotate(-7deg);
+    border-block: 3px solid var(--ink);
+  }
+}
+.framed {
+  padding: 8px;
+  border: var(--outline);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 12px 12px 0 var(--signing, #c2185b);
+  transform: rotate(1.5deg);
+}
+.hero-dark .framed {
+  border-color: var(--marigold);
+  box-shadow: 12px 12px 0 var(--marigold);
+}
+.framed .corners {
+  display: none;
+}
+@media (max-width: 899px) {
+  .framed {
+    transform: none;
+  }
+}
+
+/* ---------- Quote band: a giant opening mark ---------- */
+.quote-band blockquote {
+  position: relative;
+  padding-top: 3.2rem;
+}
+.quote-band blockquote::before {
+  content: "“" / "";
+  position: absolute;
+  top: -1.2rem;
+  left: -0.3rem;
+  font-family: var(--display);
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--signing, #c2185b);
+}
+
+/* ---------- Reduced motion: keep the layout, drop the tilts' movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cards > li:hover,
+  .steps > li:hover,
+  .tiles li:hover,
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+}
+
+/* ---------- Poster composition on wide screens ----------
+   The template put words left and the video right. The poster runs the headline across the full
+   width, then sets the signer flyer under it beside the lede and buttons. */
+@media (min-width: 1100px) {
+  .hero.with-photo .inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas:
+      "eye   eye"
+      "title title"
+      "lede  media"
+      "chips media"
+      "acts  media"
+      ".     media";
+    grid-template-rows: auto auto auto auto auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+    row-gap: 1.1rem;
+    align-items: start;
+  }
+  .hero.with-photo .hero-text {
+    display: contents;
+  }
+  .hero.with-photo .hero-text > .eyebrow { grid-area: eye; }
+  .hero.with-photo .hero-text > h1 {
+    grid-area: title;
+    max-width: none;
+    margin-bottom: 0.4rem;
+  }
+  .hero.with-photo .hero-text > .lede { grid-area: lede; }
+  .hero.with-photo .hero-text > .chips { grid-area: chips; }
+  .hero.with-photo .hero-text > .actions { grid-area: acts; }
+  .hero.with-photo .framed {
+    grid-area: media;
+    max-width: 520px;
+    justify-self: end;
+    width: 100%;
+  }
+  .hero.with-photo::after {
+    top: auto;
+    bottom: 18%;
+  }
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6.6vw, 6rem);
+}
+@media (min-width: 1100px) {
+  /* The old floaters were placed for the two-column hero; in the poster they'd sit on the headline. */
+  .floaters .f1,
+  .floaters .f2,
+  .floaters .f3 {
+    display: none;
+  }
+}
