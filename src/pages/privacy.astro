@@ -1,32 +1,30 @@
 ---
-import { u } from "../lib/url";
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Band from "../components/Band.astro";
+import { u } from "../lib/url";
 ---
 <Base title="Privacy and children's safety" description="GLOSSIN's commitments on children's privacy and safety.">
-  <section class="section">
-    <div class="wrap narrow">
-      <span class="eyebrow">Privacy and children's safety</span>
-      <h1>Our commitments</h1>
-      <p class="lead">Our full privacy policy will be published before the app opens. It will be built on these commitments.</p>
-      <ul class="check-list">
-        <li>Children's data is never sold, shared for advertising, or given to partners. Partners see totals only, never a named child.</li>
-        <li>Children can't message, pay or meet anyone alone. A grown-up is present in every live session with a child under 13.</li>
-        <li>The camera turns on only after a parent agrees on a plain-words consent screen.</li>
-        <li>A child's reading video is kept only if a parent says yes, and it's deleted after review unless they keep it.</li>
-        <li>Children are never recorded for research or AI training. Research needs a separate parent opt-in.</li>
-        <li>Adults who sign for our dataset choose, in writing, each way their video may be used.</li>
-      </ul>
-      <h2>Forms on this website</h2>
-      <p>Our forms are Google Forms for now, so what you send is stored in GLOSSIN's Google account. We keep it so we can reply or review your application. Ask us to delete it at any time through <a href={u("/about#contact")}>Contact</a>.</p>
-    </div>
-  </section>
-</Base>
+  <Hero
+    tone="hero-health"
+    eyebrow="Privacy and children's safety"
+    title="Our commitments."
+    lede="Our full privacy policy will be published before the app opens. It will be built on these commitments."
+  />
 
-<style>
-  .narrow {
-    max-width: 760px;
-  }
-  h2 {
-    margin-top: 32px;
-  }
-</style>
+  <Band eyebrow="Children" title="What we promise families.">
+    <ul class="checklist">
+      <li>Children's data is never sold, shared for advertising, or given to partners. Partners see totals only, never a named child.</li>
+      <li>Children can't message, pay or meet anyone alone. A grown-up is present in every live session with a child under 13.</li>
+      <li>The camera turns on only after a parent agrees on a plain-words consent screen.</li>
+      <li>A child's reading video is kept only if a parent says yes, and it's deleted after review unless they keep it.</li>
+      <li>Children are never recorded for research or AI training. Research needs a separate parent opt-in.</li>
+      <li>Adults who sign for our dataset choose, in writing, each way their video may be used.</li>
+    </ul>
+  </Band>
+
+  <Band tone="tint-sky" eyebrow="This website" title="Forms on this site.">
+    <p class="intro">Our forms are Google Forms for now, so what you send is stored in GLOSSIN's Google account. We keep it so we can reply or review your application. Ask us to delete it at any time.</p>
+    <p class="more"><a href={u("/about/#contact")}>Contact us →</a></p>
+  </Band>
+</Base>

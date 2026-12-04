@@ -1,130 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
-import AslVideo from "../components/AslVideo.astro";
+import Hero from "../components/Hero.astro";
+import Band from "../components/Band.astro";
 import FormLink from "../components/FormLink.astro";
-import { GOOGLE_FORMS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
+import { ENIOLA_VIDEOS, GOOGLE_FORMS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
+import { u } from "../lib/url";
 ---
 <Base title="Create with us" description="Paid, credited work for ASL storytellers, illustrators, designers, game makers and animators helping hearing and Deaf children read.">
-  <section class="section">
-    <div class="wrap grid grid--2 intro">
-      <div>
-        <span class="eyebrow">Create with GLOSSIN</span>
-        <h1>Bring children's books to life in ASL</h1>
-        <p class="lead">
-          Every one of Eniola Dove's {STORY_COUNT} stories is getting an ASL translation. We need Deaf storytellers
-          and creative people to help, and every job is paid and credited.
-        </p>
-        <a class="btn btn--primary" href="#apply">Apply</a>
-      </div>
-      <AslVideo title="Create with us, in ASL" caption="We're looking for storytellers, artists and makers. Here's how to join." />
-    </div>
-  </section>
+  <Hero
+    tone="hero-dark"
+    eyebrow="Create with GLOSSIN"
+    title="Bring children's books to life in ASL."
+    lede={`Every one of Eniola Dove's ${STORY_COUNT} stories is getting an ASL translation. We need Deaf storytellers and creative people to help, and every job is paid and credited.`}
+    video={ENIOLA_VIDEOS.create}
+    videoLabel="Eniola invites storytellers and artists, in ASL"
+    actions={[{ href: u("/create/#apply"), label: "Apply" }]}
+  />
 
-  <section class="section section--surface">
-    <div class="wrap">
-      <h2>Who we're looking for</h2>
-      <div class="grid grid--3">
-        {ROLES.map((role) => (
-          <article class="card">
-            <h3>{role.name}</h3>
-            <p>{role.blurb}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Band eyebrow="Who we're looking for" title="Five ways to help.">
+    <ul class="cards">
+      {ROLES.map((role) => (
+        <li><h3>{role.name}</h3><p>{role.blurb}</p></li>
+      ))}
+    </ul>
+  </Band>
 
-  <section class="section">
-    <div class="wrap grid grid--2">
-      <div>
-        <h2>How it works</h2>
-        <ol class="steps">
-          <li><div><strong>Apply.</strong> A short form, about five minutes.</div></li>
-          <li><div><strong>Eniola reviews it.</strong> We check your sample or portfolio, references and certifications. Anyone whose work children will see also has a background check.</div></li>
-          <li><div><strong>Your profile goes live</strong> inside GLOSSIN for our team to match you with work.</div></li>
-          <li><div><strong>Claim paid jobs</strong> from Eniola's job board, or take ones she assigns to you.</div></li>
-        </ol>
-      </div>
-      <div>
-        <h2>Your work, your choices</h2>
-        <ul class="check-list">
-          <li>Certifications earn bonus points when we review applications</li>
-          <li>Storytellers choose separately whether their video may be used for books, research, AI training, open release or an avatar likeness</li>
-          <li>You can change those choices later, except for copies already released openly</li>
-          <li>Everyone is credited on the work they make</li>
-          <li>Only adults: we never record children for research or training</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <Band tone="tint-sun" eyebrow="How it works" title="Apply once, then claim paid jobs.">
+    <ol class="steps count-4">
+      <li><span class="num" aria-hidden="true">1</span><h3>Apply</h3><p>A short form, about five minutes.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Eniola reviews it</h3><p>Your sample or portfolio, references and certifications. Anyone whose work children see also has a background check.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Your profile goes live</h3><p>Inside GLOSSIN, so our team can match you with work.</p></li>
+      <li><span class="num" aria-hidden="true">4</span><h3>Claim paid jobs</h3><p>From Eniola's job board, or take ones she assigns to you.</p></li>
+    </ol>
+  </Band>
 
-  <section class="section section--surface" id="apply">
-    <div class="wrap apply">
-      <h2>Apply</h2>
-      <p class="lead">Every application is read by a person. It takes about five minutes.</p>
+  <Band eyebrow="Your work, your choices" title="Credited, paid, and your consent item by item.">
+    <ul class="checklist">
+      <li>Storytellers sign stories from ten sentences to books of up to 100 pages</li>
+      <li>Storytellers choose separately whether their video may be used for books, research, AI training, open release or an avatar likeness</li>
+      <li>You can change those choices later, except for copies already released openly</li>
+      <li>Everyone is credited on the work they make</li>
+      <li>Only adults: we never record children for research or training</li>
+    </ul>
+  </Band>
 
-      <div class="card apply-card">
-        <p>The application asks what you do, your name and email, your city (optional), a link to your work or a signed sample, and, for storytellers, how long a story you can sign: {STORY_LENGTHS.map((l) => l.label.toLowerCase()).join(", ")}.</p>
-        <h3>Certifications earn bonus points</h3>
-        <p class="muted">Tick the ones you hold in the form. We'll ask for proof before approval, and point values may change after Eniola's review.</p>
-        <div class="cert-grid">
-          {ROLES.map((role) => (
-            <div>
-              <h4>{role.name}</h4>
-              <ul class="certs">
-                {role.certifications.map((c) => <li><span>{c.label}</span> <span class="points">+{c.points}</span></li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <FormLink href={GOOGLE_FORMS.creatorApplication} label="Apply" />
-      </div>
-    </div>
-  </section>
+  <Band id="apply" tone="tint-mint" eyebrow="Apply" title="Certifications earn bonus points." intro={`The application asks what you do, your name and email, your city (optional), a link to your work or a signed sample, and, for storytellers, how long a story you can sign: ${STORY_LENGTHS.map((l) => l.label.toLowerCase()).join(", ")}. We'll ask for proof before approval, and point values may change after Eniola's review.`}>
+    <ul class="cards">
+      {ROLES.map((role) => (
+        <li>
+          <h3>{role.name}</h3>
+          <ul class="points">
+            {role.certifications.map((c) => <li>{c.label} <span class="points-tag">+{c.points}</span></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    <div class="actions"><FormLink href={GOOGLE_FORMS.creatorApplication} label="Apply" /></div>
+  </Band>
 </Base>
-
-
-<style>
-  .intro {
-    align-items: center;
-  }
-  .apply {
-    max-width: 760px;
-  }
-  .muted {
-    color: var(--ink-muted);
-  }
-  .small {
-    font-size: 0.9rem;
-    margin: 0;
-  }
-  .points {
-    color: var(--green);
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-  .apply-card {
-    display: grid;
-    gap: 12px;
-  }
-  .apply-card h3 {
-    margin: 8px 0 0;
-  }
-  .cert-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 16px 24px;
-  }
-  .cert-grid h4 {
-    margin: 0 0 6px;
-    font-size: 1rem;
-  }
-  .certs {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 4px;
-    font-size: 0.95rem;
-  }
-</style>

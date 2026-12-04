@@ -1,0 +1,28 @@
+---
+// Eniola signing, always playing (muted, looped, captions on), as in the overlay design. Until she records it,
+// a stand-in names what will be signed, so no page pretends to have ASL it doesn't have yet.
+import { u } from "../lib/url";
+import type { SignedVideo } from "../lib/site";
+
+interface Props {
+  video: SignedVideo;
+  label: string;
+  controls?: boolean;
+  compact?: boolean;
+}
+const { video, label, controls = false, compact = false } = Astro.props;
+---
+{video.src ? (
+  <span class="signed-intro">
+    <video autoplay muted loop playsinline preload="auto" controls={controls} poster={video.poster ? u(video.poster) : undefined} aria-label={label}>
+      <source src={u(video.src)} type="video/mp4" />
+      {video.captions && <track kind="captions" src={u(video.captions)} srclang="en" label="English" default />}
+    </video>
+  </span>
+) : (
+  <span class:list={["signed-intro", "signer-soon", { compact }]} role="img" aria-label={`${label}: Eniola's ASL video is coming soon. ${video.caption}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 13a1.5 1.5 0 0 1 2.5-1.7L7 13" /></svg>
+    {!compact && <span class="signer-soon-label">Eniola signs this soon</span>}
+    {!compact && <span class="signer-soon-cc">{video.caption}</span>}
+  </span>
+)}

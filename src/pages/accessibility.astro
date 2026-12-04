@@ -1,35 +1,33 @@
 ---
-import { u } from "../lib/url";
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Band from "../components/Band.astro";
+import { u } from "../lib/url";
 ---
 <Base title="Accessibility" description="How the GLOSSIN website is built to be accessible, and how to tell us about a barrier.">
-  <section class="section">
-    <div class="wrap narrow">
-      <span class="eyebrow">Accessibility</span>
-      <h1>Built for every family</h1>
-      <p class="lead">We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and to go further for Deaf visitors.</p>
-      <h2>What we do</h2>
-      <ul class="check-list">
-        <li>Every page will have an ASL video, signed by a Deaf signer, with captions</li>
-        <li>Nothing on this site is sound-only</li>
-        <li>Everything works with a keyboard, with a visible focus ring</li>
-        <li>Pages work with screen readers, with headings, labels and landmarks</li>
-        <li>Text and controls meet colour-contrast guidelines, and pages follow your light or dark setting</li>
-        <li>Animation is turned off when your device asks for reduced motion</li>
-      </ul>
-      <h2>Where we're not there yet</h2>
-      <p>The ASL videos for each page are being recorded now; until then, each page shows its English caption in the video's place. Our forms are Google Forms for now; if one doesn't work for you, tell us another way and we'll help.</p>
-      <h2>Tell us about a barrier</h2>
-      <p>If something doesn't work for you, please <a href={u("/about#contact")}>contact us</a>. You can send an ASL video message once the app opens.</p>
-    </div>
-  </section>
-</Base>
+  <Hero
+    tone="hero-fin"
+    eyebrow="Accessibility statement"
+    title="Built for every family."
+    lede="We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the standard public schools and libraries must meet, and to go further for Deaf visitors."
+  />
 
-<style>
-  .narrow {
-    max-width: 760px;
-  }
-  h2 {
-    margin-top: 32px;
-  }
-</style>
+  <Band eyebrow="What we do" title="How this site is built.">
+    <ul class="checklist">
+      <li>Eniola signs each page in ASL, with captions, in the corner bubble and the page's own video</li>
+      <li>Nothing on this site is sound-only</li>
+      <li>Everything works with a keyboard, with a visible focus ring, and the menus need no JavaScript</li>
+      <li>Pages work with screen readers, with headings, labels and landmarks</li>
+      <li>Text and controls meet colour-contrast guidelines</li>
+      <li>Motion stops when your device asks for reduced motion</li>
+    </ul>
+  </Band>
+
+  <Band tone="tint-sun" eyebrow="Where we're not there yet" title="Honest about what's missing.">
+    <ul class="checklist">
+      <li>Eniola's ASL videos are being recorded now. Until each one is ready, its place shows the English it will sign.</li>
+      <li>Our forms are Google Forms for now. If one doesn't work for you, tell us another way and we'll help.</li>
+    </ul>
+    <p class="more"><a href={u("/about/#contact")}>Tell us about a barrier →</a></p>
+  </Band>
+</Base>

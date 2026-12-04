@@ -1,0 +1,25 @@
+---
+// A section band with its eyebrow, heading and intro. White by default; tints rotate sky, sun and mint;
+// "band-dark" is the deep royal band.
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  tone?: "" | "tint-sky" | "tint-sun" | "tint-mint" | "band-dark";
+  extra?: string;
+}
+const { id, eyebrow, title, intro, tone = "", extra = "" } = Astro.props;
+---
+<section id={id} class:list={["band", tone, extra]}>
+  <div class="inner">
+    {(eyebrow || title || intro) && (
+      <header class="section-head">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {title && <h2>{title}</h2>}
+        {intro && <p class="intro">{intro}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

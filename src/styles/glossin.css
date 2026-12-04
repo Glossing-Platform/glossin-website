@@ -1,0 +1,112 @@
+/* GLOSSIN additions on top of site.css (the shared overlay design). */
+
+/* Until Eniola records a video: a labelled stand-in in the same frame, never someone else's video. */
+.signer-soon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 100%;
+  padding: 1.25rem 1rem 1rem;
+  color: #dfe3ff;
+  text-align: center;
+  background: radial-gradient(circle at 50% 35%, #2c3aa8 0%, var(--royal-deep) 70%);
+}
+.signer-soon svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: auto;
+}
+.signer-soon-label {
+  font-weight: 650;
+}
+.signer-soon-cc {
+  margin-top: auto;
+  width: 100%;
+  background: rgb(10 14 40 / 0.85);
+  color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.framed .signer-soon {
+  aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.signer-soon.compact {
+  padding: 0;
+  justify-content: center;
+}
+.signer-soon.compact svg {
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  color: #ffffff;
+}
+
+/* Audiences reuse the design's three accent fills: Deaf families (sky), hearing families (sun), schools (mint). */
+.audiences > li.aud-deaf {
+  border-top-color: var(--sky);
+}
+.audiences > li.aud-hearing {
+  border-top-color: var(--marigold);
+}
+.audiences > li.aud-school {
+  border-top-color: var(--mint);
+}
+.chip-deaf {
+  background: var(--sky-tint);
+  color: var(--sky-ink);
+}
+.chip-hearing {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+.chip-school {
+  background: var(--mint-tint);
+  color: var(--mint-ink);
+}
+
+/* Plan cards */
+.plan-price,
+.cards > li > p.plan-price {
+  font-family: var(--display, "Fraunces", serif);
+  font-size: 2.4rem;
+  line-height: 1;
+  margin: 0.25rem 0 0.5rem;
+}
+.plan-price small {
+  font-family: var(--font, "Onest", sans-serif);
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.plan-featured {
+  outline: 3px solid var(--royal);
+  outline-offset: -3px;
+}
+
+/* Bonus points next to a certification */
+.points-tag {
+  color: var(--mint-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Links inside the deep royal band (the design only placed stats there). */
+.band-dark a,
+.band-dark .more a {
+  color: #ffffff;
+}
+.band-dark a:hover,
+.band-dark .more a:hover {
+  color: var(--sky-tint);
+}

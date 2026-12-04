@@ -1,0 +1,42 @@
+---
+// The design's hero: eyebrow, Fraunces headline, lede, chips, actions, and Eniola signing in the scan-corner frame.
+import Framed from "./Framed.astro";
+import type { SignedVideo } from "../lib/site";
+
+type Action = { href: string; label: string };
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  video?: SignedVideo;
+  videoLabel?: string;
+  actions?: Action[];
+  chips?: { label: string; links: Action[] };
+  tone?: "" | "hero-health" | "hero-gov" | "hero-fin" | "hero-dark";
+}
+const { eyebrow, title, lede, video, videoLabel = "Eniola signs this page in ASL", actions = [], chips, tone = "" } = Astro.props;
+---
+<section class:list={["hero", tone, { "with-photo": !!video }]}>
+  <div class="inner">
+    <div class="hero-text">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+      {chips && (
+        <div class="chips">
+          <p class="chips-label">{chips.label}</p>
+          <ul>
+            {chips.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </div>
+      )}
+      {actions.length > 0 && (
+        <div class="actions">
+          {actions.map((link, i) => <a class={i === 0 ? "button" : "button quiet"} href={link.href}>{link.label}</a>)}
+        </div>
+      )}
+    </div>
+    {video && <Framed video={video} label={videoLabel} tall />}
+  </div>
+  <span class="scan-line" aria-hidden="true"></span>
+</section>

@@ -8,12 +8,12 @@ const { href, label } = Astro.props;
 ---
 {href ? (
   <p class="form-link">
-    <a class="btn btn--solid" href={href} rel="noopener">{label}</a>
+    <a class="button" href={href} rel="noopener">{label}</a>
     <span class="form-link__note">Opens in Google Forms</span>
   </p>
 ) : (
   <p class="form-link">
-    <span class="btn btn--solid form-link__off" aria-disabled="true">{label}</span>
+    <span class="button form-link__off" aria-disabled="true">{label}</span>
     <span class="form-link__note">This form opens soon. Please check back.</span>
   </p>
 )}
@@ -27,7 +27,7 @@ const { href, label } = Astro.props;
     margin: 0;
   }
   .form-link__note {
-    color: var(--ink-muted);
+    color: var(--muted);
     font-size: 0.95rem;
   }
   .form-link__off {

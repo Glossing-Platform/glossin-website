@@ -142,3 +142,17 @@ export const GOOGLE_FORMS = {
   creatorApplication: "",
   contact: "",
 } as const;
+
+// Eniola's signed videos (user, 2026-12-03: "we will replace the videos with Eniola"). The signing overlay is
+// GLOSSIN tech for every digital book and page. Fill src (MP4), captions (WebVTT) and poster (still) as she records;
+// an empty src shows a labelled stand-in, never someone else's video.
+export type SignedVideo = { src: string; captions: string; poster: string; caption: string };
+
+export const ENIOLA_VIDEOS = {
+  welcome: { src: "", captions: "", poster: "", caption: "Welcome to GLOSSIN. Every book signed. Every child reading." },
+  families: { src: "", captions: "", poster: "", caption: "Here's how GLOSSIN works for your family." },
+  publishers: { src: "", captions: "", poster: "", caption: "Let's give your books an ASL edition." },
+  create: { src: "", captions: "", poster: "", caption: "Join us as a storyteller, artist or maker." },
+  captureDays: { src: "", captions: "", poster: "", caption: "Help us build an open ASL resource." },
+  about: { src: "", captions: "", poster: "", caption: "Hi, I'm Eniola. Here's why we built GLOSSIN." },
+} satisfies Record<string, SignedVideo>;

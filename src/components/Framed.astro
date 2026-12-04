@@ -1,0 +1,16 @@
+---
+// The design's scan-corner frame around Eniola's signing, or around a labelled slot while a photo is still to come.
+import Signed from "./Signed.astro";
+import type { SignedVideo } from "../lib/site";
+
+interface Props {
+  video?: SignedVideo;
+  label: string;
+  tall?: boolean;
+}
+const { video, label, tall = false } = Astro.props;
+---
+<figure class:list={["framed", { tall }]}>
+  <span class="corners" aria-hidden="true"></span>
+  {video ? <Signed video={video} label={label} controls /> : <div class="photo-slot">{label}</div>}
+</figure>

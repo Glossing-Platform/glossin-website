@@ -1,62 +1,124 @@
 ---
+// The frame around every page, in the overlay design: header with disclosure menus (no JavaScript), footer,
+// and the "Ask in ASL" bubble, where Eniola signs a welcome on every page.
+import "../styles/site.css";
+import "../styles/glossin.css";
+import Signed from "../components/Signed.astro";
+import { ENIOLA_VIDEOS, GOOGLE_FORMS } from "../lib/site";
 import { stripBase, u } from "../lib/url";
-import "../styles/global.css";
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
-const fullTitle = title === "GLOSSIN" ? "GLOSSIN · Every book signed. Every child reading." : `${title} · GLOSSIN`;
+const fullTitle = title === "GLOSSIN" ? "GLOSSIN | Every book signed. Every child reading." : `${title} | GLOSSIN`;
 const path = stripBase(Astro.url.pathname);
-const nav = [
-  { href: "/families", label: "Families" },
-  { href: "/plans", label: "Plans" },
-  { href: "/publishers", label: "Publishers" },
-  { href: "/create", label: "Create with us" },
-  { href: "/capture-days", label: "Capture days" },
-  { href: "/about", label: "About" },
-];
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+type Link = { href: string; label: string; note?: string };
+type Group = { label: string; links: Link[] };
+const NAV: (Link | Group)[] = [
+  {
+    label: "For families",
+    links: [
+      { href: "/families", label: "How it works", note: "Reading at your child's level, signed in ASL" },
+      { href: "/plans", label: "Plans", note: "Free, $10 and $20 a month" },
+    ],
+  },
+  {
+    label: "Work with us",
+    links: [
+      { href: "/publishers", label: "Publishers and authors", note: "ASL editions of your books" },
+      { href: "/create", label: "Create with us", note: "Paid work for storytellers and artists" },
+      { href: "/capture-days", label: "Capture days", note: "Help build an open ASL resource" },
+    ],
+  },
+  {
+    label: "About",
+    links: [
+      { href: "/about", label: "About GLOSSIN", note: "Our founder, beliefs and contact" },
+      { href: "/accessibility", label: "Accessibility", note: "How this site is built for everyone" },
+      { href: "/privacy", label: "Privacy and safety", note: "Our commitments to children" },
+    ],
+  },
+];
+const isGroup = (item: Link | Group): item is Group => "links" in item;
+const isCurrent = (href: string) => path === href;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GLOSSIN" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#1f299c" />
+    <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap site-header__inner">
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="top">
+      <div class="bar">
         <a class="brand" href={u("/")} aria-label="GLOSSIN home">
-          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2B44C9"></rect><path d="M12 26c0-6 3-10 8-12m0 0c5 2 8 6 8 12M20 14v14" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1f299c"></rect><path d="M12 26c0-6 3-10 8-12m0 0c5 2 8 6 8 12M20 14v14" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
           <span>GLOSSIN</span>
         </a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-        <nav id="site-nav" class="site-nav" aria-label="Main">
+        <nav class="nav-wide" aria-label="Main">
           <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={u(item.href)} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
-              </li>
-            ))}
+            {NAV.map((item) =>
+              isGroup(item) ? (
+                <li>
+                  <details class="menu-group" name="main-menu">
+                    <summary class={item.links.some((l) => isCurrent(l.href)) ? "current" : undefined}>{item.label}</summary>
+                    <ul>
+                      {item.links.map((link) => (
+                        <li>
+                          <a href={u(link.href)} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                            <span class="menu-label">{link.label}</span>
+                            {link.note && <span class="menu-note">{link.note}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ) : (
+                <li><a href={u(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
+              ),
+            )}
           </ul>
-          <a class="btn btn--primary site-nav__cta" href={u("/plans#start")}>Start free</a>
         </nav>
+        <a class="button small" href={u("/plans/#start")}>Start free</a>
+        <details class="nav-narrow">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            <ul>
+              {NAV.map((item) =>
+                isGroup(item) ? (
+                  <li class="group">
+                    <p class="group-label">{item.label}</p>
+                    <ul>
+                      {item.links.map((link) => (
+                        <li><a href={u(link.href)} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a></li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li><a href={u(item.href)}>{item.label}</a></li>
+                ),
+              )}
+            </ul>
+            <a class="button" href={u("/plans/#start")}>Start free</a>
+          </nav>
+        </details>
       </div>
     </header>
 
@@ -64,167 +126,46 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap site-footer__inner">
-        <div>
-          <p class="site-footer__brand">GLOSSIN</p>
-          <p>Reading for hearing and Deaf families. Every book signed in ASL by a Deaf storyteller.</p>
+    <aside class="ask-asl-wrap" aria-label="Ask in ASL">
+      <details class="ask-asl">
+        <summary>
+          <Signed video={ENIOLA_VIDEOS.welcome} label="Eniola welcomes you in ASL" compact />
+          <span class="ask-asl-pill">Meet GLOSSIN in ASL</span>
+          <span class="ask-asl-badge" aria-hidden="true">ASL</span>
+          <span class="ask-asl-x" aria-hidden="true"></span>
+          <span class="visually-hidden ask-asl-closed">Ask in ASL: meet GLOSSIN</span>
+          <span class="visually-hidden ask-asl-opened">Close Ask in ASL</span>
+        </summary>
+        <div class="ask-asl-panel">
+          <h2>Welcome to GLOSSIN</h2>
+          <p>Every book signed. Every child reading. How can we help?</p>
+          <ul class="ask-asl-actions">
+            <li><a class="button warm" href={u("/families")}>For families</a></li>
+            <li><a class="button" href={GOOGLE_FORMS.contact || u("/about/#contact")}>Contact us</a></li>
+          </ul>
+          <p class="ask-asl-more"><a href={u("/create")}>Sign stories with us</a></p>
         </div>
-        <ul>
-          <li><a href={u("/accessibility")}>Accessibility</a></li>
-          <li><a href={u("/privacy")}>Privacy and children's safety</a></li>
-          <li><a href={u("/about#contact")}>Contact</a></li>
-        </ul>
+      </details>
+    </aside>
+
+    <footer class="foot">
+      <div class="inner">
+        <div class="foot-brand">
+          <a class="brand" href={u("/")}>
+            <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1f299c"></rect><path d="M12 26c0-6 3-10 8-12m0 0c5 2 8 6 8 12M20 14v14" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+            <span>GLOSSIN</span>
+          </a>
+          <p>Reading for hearing and Deaf families. Every story signed in ASL by a Deaf storyteller.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            {NAV.flatMap((item) => (isGroup(item) ? item.links : [item])).map((link) => (
+              <li><a href={u(link.href)}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <p class="fine">© {new Date().getFullYear()} GLOSSIN. Stories by Eniola Dove.</p>
       </div>
-      <div class="wrap"><p class="site-footer__small">© {new Date().getFullYear()} GLOSSIN. Stories by Eniola Dove.</p></div>
     </footer>
-
-    <script>
-      const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
-      const nav = document.getElementById("site-nav");
-      if (btn && nav) {
-        btn.addEventListener("click", () => {
-          const open = btn.getAttribute("aria-expanded") === "true";
-          btn.setAttribute("aria-expanded", String(!open));
-          nav.classList.toggle("is-open", !open);
-        });
-      }
-    </script>
-
-    <style>
-      .skip {
-        position: absolute;
-        left: 12px;
-        top: -60px;
-        background: var(--action);
-        color: var(--action-ink);
-        padding: 10px 16px;
-        border-radius: 10px;
-        z-index: 10;
-      }
-      .skip:focus {
-        top: 12px;
-      }
-      main:focus {
-        outline: none;
-      }
-      .site-header {
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-        position: sticky;
-        top: 0;
-        z-index: 5;
-      }
-      .site-header__inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        min-height: 72px;
-        flex-wrap: wrap;
-      }
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        min-height: 44px;
-        color: var(--ink);
-        text-decoration: none;
-        font: 800 1.35rem/1 var(--font-head);
-        letter-spacing: 0.05em;
-      }
-      .site-nav {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-      }
-      .site-nav ul {
-        list-style: none;
-        display: flex;
-        gap: 4px;
-        margin: 0;
-        padding: 0;
-      }
-      .site-nav ul a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 10px;
-        color: var(--ink);
-        text-decoration: none;
-        font-weight: 500;
-        border-radius: 8px;
-      }
-      .site-nav ul a:hover,
-      .site-nav ul a[aria-current="page"] {
-        color: var(--action);
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-      }
-      .menu-btn {
-        display: none;
-        min-height: 44px;
-        padding: 0 16px;
-        border: 2px solid var(--action);
-        border-radius: 10px;
-        background: transparent;
-        color: var(--action);
-        font: 600 1rem var(--font-body);
-        cursor: pointer;
-      }
-      @media (max-width: 960px) {
-        .menu-btn {
-          display: inline-flex;
-          align-items: center;
-        }
-        .site-nav {
-          display: none;
-          width: 100%;
-          flex-direction: column;
-          align-items: stretch;
-          padding-bottom: 16px;
-        }
-        .site-nav.is-open {
-          display: flex;
-        }
-        .site-nav ul {
-          flex-direction: column;
-        }
-      }
-      .site-footer {
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        padding: 40px 0 20px;
-        margin-top: 40px;
-      }
-      .site-footer__inner {
-        display: flex;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
-      .site-footer__inner ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        gap: 4px;
-      }
-      .site-footer__inner a {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-      }
-      .site-footer__brand {
-        font: 800 1.2rem var(--font-head);
-        letter-spacing: 0.05em;
-        margin-bottom: 4px;
-      }
-      .site-footer__small {
-        font-size: 0.85rem;
-        color: var(--ink-muted);
-        margin-top: 16px;
-      }
-    </style>
   </body>
 </html>
