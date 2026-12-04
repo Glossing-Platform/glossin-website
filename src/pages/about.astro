@@ -3,9 +3,10 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import ContactForm from "../components/ContactForm.astro";
+import Symbol from "../components/Symbol.astro";
 import { SIGNED_VIDEOS } from "../lib/site";
 ---
-<Base title="About" description="GLOSSIN is led by Deaf people. Our principles, and what GLOSSIN is not.">
+<Base title="About" description="Why we are called GLOSSIN, what we believe, and how people and AI work together here. GLOSSIN is led by Deaf people.">
   <Hero
     eyebrow="About GLOSSIN"
     title="Language without barriers."
@@ -14,6 +15,45 @@ import { SIGNED_VIDEOS } from "../lib/site";
     video={SIGNED_VIDEOS.about}
     videoLabel="The GLOSSIN story, in ASL"
   />
+
+  <Band eyebrow="Our name" title="Why GLOSSIN?">
+    <div class="name-story">
+      <div class="name-words">
+        <p class="name-lede">GLOSSIN is the everyday, street way of saying <b>glossing</b>, with a little <b>gloss</b> on top.</p>
+        <p>In ASL, <b>glossing</b> means writing each sign as an English word in capital letters, so a signed story can be written down, planned and checked. Every ASL edition we make starts as a gloss.</p>
+        <p>And <b>gloss</b> is shine. We want every book, show and game to shine for everyone, whether they read it, hear it or sign it.</p>
+      </div>
+      <ul class="gloss-demo" aria-label="Examples of ASL glosses">
+        <li><span class="gloss-word">BOOK</span><span class="gloss-note">one sign, one capital word</span></li>
+        <li><span class="gloss-word">READ</span><span class="gloss-note">the sign for read</span></li>
+        <li><span class="gloss-word">fs-GLOSSIN</span><span class="gloss-note">a name with no sign yet is fingerspelled; glosses mark it fs-</span></li>
+      </ul>
+    </div>
+  </Band>
+
+  <Band tone="tint-sun" eyebrow="What we're building" title="Everyone included, in every story.">
+    <div class="mission">
+      <p class="mission-lede">GLOSSIN is a technology company built with its community. We believe everyone should have access to digital media and be included in it: books, movies, shows and video games.</p>
+      <ul class="mission-list">
+        <li><Symbol name="my-books" size={56} /><span><b>Books first.</b> We start with children's books, signed in ASL by Deaf storytellers.</span></li>
+        <li><Symbol name="watch-signed" size={56} /><span><b>Then the screen.</b> The same signing, captions and care for movies, shows and games.</span></li>
+        <li><Symbol name="tutors" size={56} /><span><b>Built with the community.</b> Deaf people, families, teachers and creators shape what we make.</span></li>
+      </ul>
+    </div>
+  </Band>
+
+  <Band eyebrow="People and AI" title="Humans first. AI to help.">
+    <div class="ai-story">
+      <div>
+        <p>People lead everything we make. Deaf storytellers sign our books, Deaf reviewers approve them, and teachers check every child's reading.</p>
+        <p>We use AI to help, because, honestly, there's a lot of data: scripts to draft, captions to time, thousands of signs to organise. AI helps with the heavy lifting; a person always makes the final call.</p>
+      </div>
+      <div class="ai-future">
+        <Symbol name="sign" size={72} />
+        <p><b>Where this goes.</b> We see a future where everyone can talk with AI in their own language, and that includes ASL.</p>
+      </div>
+    </div>
+  </Band>
 
   <Band eyebrow="What we believe" title="Five things we hold to.">
     <ul class="stickers">
@@ -37,3 +77,117 @@ import { SIGNED_VIDEOS } from "../lib/site";
     <ContactForm />
   </Band>
 </Base>
+
+<style>
+  .name-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  .name-words p {
+    margin: 0 0 1rem;
+    max-width: 60ch;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .name-lede {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem) !important;
+    line-height: 1.25 !important;
+  }
+  .gloss-demo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .gloss-demo li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--signing, #c2185b);
+  }
+  .gloss-demo li:nth-child(2) {
+    box-shadow: 6px 6px 0 var(--marigold);
+    transform: rotate(1deg);
+  }
+  .gloss-demo li:nth-child(3) {
+    box-shadow: 6px 6px 0 var(--action);
+    transform: rotate(-1deg);
+  }
+  .gloss-word {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .gloss-note {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .mission-lede {
+    margin: 0 0 1.5rem;
+    max-width: 62ch;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.5;
+  }
+  .mission-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .mission-list li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .ai-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .ai-story p {
+    margin: 0 0 1rem;
+    max-width: 60ch;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .ai-future {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.25rem 1.4rem;
+    border-radius: 20px;
+    background: var(--royal-deep);
+    color: #ffffff;
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--marigold);
+  }
+  .ai-future p {
+    margin: 0;
+    color: #ffffff;
+  }
+  @media (max-width: 900px) {
+    .name-story,
+    .ai-story,
+    .mission-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
