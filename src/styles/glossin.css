@@ -704,3 +704,16 @@
   justify-self: start;
   align-self: flex-start;
 }
+
+/* Footer: the Revive Learning badge beside "GLOSSIN is a Revive Learning company". */
+.fine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.fine-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}

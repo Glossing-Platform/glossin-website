@@ -11,6 +11,7 @@ import { u } from "../../lib/url";
 <Base title="Revive Learning" description="Revive Learning is GLOSSIN's parent company: the stories, sight-word booklets and reading teaching families have trusted since 2014.">
   <section class="hat" aria-labelledby="hat-title">
     <div class="hat-side hat-revive">
+      <img class="hat-logo" src={u("/revive/revive-learning-badge.svg")} alt="Revive Learning" width="112" height="112" />
       <p class="hat-kicker">Revive Learning · our parent company</p>
       <h1 id="hat-title">Every child is born to read.</h1>
       <p class="hat-lede">For more than a decade, Revive Learning has given families and teachers the stories, workbooks and know-how to teach reading at home and in class.</p>
@@ -140,6 +141,14 @@ import { u } from "../../lib/url";
     bottom: 0;
     width: 12px;
     background: repeating-linear-gradient(180deg, var(--action) 0 22px, var(--marigold) 22px 44px, var(--focus) 44px 66px, var(--coral) 66px 88px);
+  }
+  .hat-logo {
+    width: clamp(88px, 10vw, 120px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--marigold);
+    transform: rotate(-4deg);
   }
   .hat-kicker {
     margin: 0;

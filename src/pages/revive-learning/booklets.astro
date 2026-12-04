@@ -13,7 +13,7 @@ import { u } from "../../lib/url";
   <section class="bk-hero">
     <div class="inner">
       <div>
-        <p class="eyebrow"><a href={u("/revive-learning")}>Revive Learning</a> · sight-word booklets</p>
+        <p class="eyebrow bk-brand"><a href={u("/revive-learning")}><img src={u("/revive/revive-learning-badge.svg")} alt="" width="44" height="44" />Revive Learning</a> · sight-word booklets</p>
         <h1>See if your child knows their sight words.</h1>
         <p class="lede">Take the free check below, then keep practising with a printed booklet. Every section links to the same words online.</p>
         <div class="bk-actions">
@@ -67,6 +67,17 @@ import { u } from "../../lib/url";
     grid-template-columns: 1.3fr 1fr;
     gap: 2rem;
     align-items: center;
+  }
+  .bk-brand a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+  }
+  .bk-brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
   }
   .bk-hero h1 {
     font-family: var(--display);
