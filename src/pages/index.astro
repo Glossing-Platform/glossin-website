@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Symbol from "../components/Symbol.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import Framed from "../components/Framed.astro";
@@ -27,9 +28,9 @@ const quiz = [
     video={SIGNED_VIDEOS.welcome}
     videoLabel="Welcome to GLOSSIN, in ASL"
     chips={{ label: "We are:", links: [
-      { href: u("/families/#deaf"), label: "A Deaf family" },
-      { href: u("/families/#hearing"), label: "A hearing family" },
-      { href: u("/about/#contact"), label: "A school or library" },
+      { href: u("/families/#deaf"), label: "A Deaf family", symbol: "sign" },
+      { href: u("/families/#hearing"), label: "A hearing family", symbol: "listen" },
+      { href: u("/about/#contact"), label: "A school or library", symbol: "my-books" },
     ] }}
     actions={[
       { href: u("/plans/#start"), label: "Start free" },
@@ -188,10 +189,10 @@ const quiz = [
 
   <Band tone="tint-mint" eyebrow="How it works" title="A person checks the reading, every time.">
     <ol class="steps count-4">
-      <li><span class="num" aria-hidden="true">1</span><h3>Pick a book that fits</h3><p>Only stories on or below your child's grade, starting with the ones that are just right.</p></li>
-      <li><span class="num" aria-hidden="true">2</span><h3>Read it your way</h3><p>Watch it signed, read along, read alone, or show your teacher by signing or reading out loud.</p></li>
-      <li><span class="num" aria-hidden="true">3</span><h3>A person reviews it</h3><p>A GLOSSIN teacher or tutor watches and replies by video, with captions.</p></li>
-      <li><span class="num" aria-hidden="true">4</span><h3>You see where things stand</h3><p>Level, skills and the next step in plain words, with a summary to share.</p></li>
+      <li><span class="num" aria-hidden="true">1</span><Symbol name="my-books" size={56} class="step-sym" /><h3>Pick a book that fits</h3><p>Only stories on or below your child's grade, starting with the ones that are just right.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><Symbol name="read" size={56} class="step-sym" /><h3>Read it your way</h3><p>Watch it signed, read along, read alone, or show your teacher by signing or reading out loud.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><Symbol name="teacher" size={56} class="step-sym" /><h3>A person reviews it</h3><p>A GLOSSIN teacher or tutor watches and replies by video, with captions.</p></li>
+      <li><span class="num" aria-hidden="true">4</span><Symbol name="progress" size={56} class="step-sym" /><h3>You see where things stand</h3><p>Level, skills and the next step in plain words, with a summary to share.</p></li>
     </ol>
   </Band>
 

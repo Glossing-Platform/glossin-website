@@ -6,6 +6,8 @@ import "../styles/glossin.css";
 import "../styles/vibrant.css";
 import "../styles/fresh.css";
 import Signed from "../components/Signed.astro";
+import Symbol from "../components/Symbol.astro";
+import type { SymbolName } from "../lib/symbols";
 import { SIGNED_VIDEOS, GOOGLE_FORMS } from "../lib/site";
 import { stripBase, u } from "../lib/url";
 
@@ -18,32 +20,32 @@ const fullTitle = title === "GLOSSIN" ? "GLOSSIN | Every book signed. Every chil
 const path = stripBase(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-type Link = { href: string; label: string; note?: string };
+type Link = { href: string; label: string; note?: string; symbol?: SymbolName };
 type Group = { label: string; links: Link[] };
 const NAV: (Link | Group)[] = [
   {
     label: "For families",
     links: [
-      { href: "/families", label: "How it works", note: "Reading at your child's level, signed in ASL" },
-      { href: "/plans", label: "Plans", note: "Free, $10 and $20 a month" },
+      { href: "/families", symbol: "read", label: "How it works", note: "Reading at your child's level, signed in ASL" },
+      { href: "/plans", symbol: "plans", label: "Plans", note: "Free, $10 and $20 a month" },
     ],
   },
   {
     label: "Work with us",
     links: [
-      { href: "/publishers", label: "Publishers and authors", note: "ASL editions of your books" },
-      { href: "/create", label: "Create with us", note: "Paid work for storytellers and artists" },
-      { href: "/capture-days", label: "Capture days", note: "Help build an open ASL resource" },
+      { href: "/publishers", symbol: "my-books", label: "Publishers and authors", note: "ASL editions of your books" },
+      { href: "/create", symbol: "record", label: "Create with us", note: "Paid work for storytellers and artists" },
+      { href: "/capture-days", symbol: "camera", label: "Capture days", note: "Help build an open ASL resource" },
     ],
   },
   {
     label: "About",
     links: [
-      { href: "/about", label: "About GLOSSIN", note: "Our founder, beliefs and contact" },
-      { href: "/revive-learning", label: "Revive Learning", note: "Our parent company, since 2014" },
-      { href: "/revive-learning/booklets", label: "Sight-word booklets", note: "$5.99 booklets and a free word check" },
-      { href: "/accessibility", label: "Accessibility", note: "How this site is built for everyone" },
-      { href: "/privacy", label: "Privacy and safety", note: "Our commitments to children" },
+      { href: "/about", symbol: "help", label: "About GLOSSIN", note: "Our founder, beliefs and contact" },
+      { href: "/revive-learning", symbol: "teacher", label: "Revive Learning", note: "Our parent company, since 2014" },
+      { href: "/revive-learning/booklets", symbol: "sight-words", label: "Sight-word booklets", note: "$5.99 booklets and a free word check" },
+      { href: "/accessibility", symbol: "listen", label: "Accessibility", note: "How this site is built for everyone" },
+      { href: "/privacy", symbol: "safe", label: "Privacy and safety", note: "Our commitments to children" },
     ],
   },
 ];
@@ -87,8 +89,11 @@ const isCurrent = (href: string) => path === href;
                       {item.links.map((link) => (
                         <li>
                           <a href={u(link.href)} aria-current={isCurrent(link.href) ? "page" : undefined}>
-                            <span class="menu-label">{link.label}</span>
-                            {link.note && <span class="menu-note">{link.note}</span>}
+                            {link.symbol && <Symbol name={link.symbol} size={36} />}
+                            <span class="menu-text">
+                              <span class="menu-label">{link.label}</span>
+                              {link.note && <span class="menu-note">{link.note}</span>}
+                            </span>
                           </a>
                         </li>
                       ))}
@@ -112,7 +117,7 @@ const isCurrent = (href: string) => path === href;
                     <p class="group-label">{item.label}</p>
                     <ul>
                       {item.links.map((link) => (
-                        <li><a href={u(link.href)} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a></li>
+                        <li><a class="sym-link" href={u(link.href)} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.symbol && <Symbol name={link.symbol} size={30} />}{link.label}</a></li>
                       ))}
                     </ul>
                   </li>

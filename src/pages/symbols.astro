@@ -1,0 +1,104 @@
+---
+// The GLOSSIN symbol library: for children who can't read yet and grown-ups who find reading hard.
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Band from "../components/Band.astro";
+import Symbol from "../components/Symbol.astro";
+import { SYMBOLS, SYMBOL_FAMILIES, type SymbolName } from "../lib/symbols";
+import { u } from "../lib/url";
+
+const byFamily = SYMBOL_FAMILIES.map((f) => ({
+  ...f,
+  items: (Object.keys(SYMBOLS) as SymbolName[]).filter((k) => SYMBOLS[k].family === f.id),
+}));
+const tones = ["", "tint-sun", "", "tint-sky", "", "tint-mint", ""] as const;
+---
+<Base title="Our symbols" description="GLOSSIN's symbols help children who can't read yet, and grown-ups who find reading hard, find their way. Each symbol has one meaning and always comes with its word.">
+  <Hero
+    eyebrow="Symbols"
+    title="Pictures that point the way."
+    mark="way."
+    calm
+    lede="Many children using GLOSSIN can't read yet, and many grown-ups find reading hard. So every button pairs a symbol with its word. Each symbol means one thing, everywhere."
+  />
+
+  <Band eyebrow="The rules" title="Four promises.">
+    <ul class="sym-rules">
+      <li><Symbol name="sign" size={56} /><div><h3>Symbol and word, together</h3><p>Never a symbol alone. Never a word alone.</p></div></li>
+      <li><Symbol name="done" size={56} /><div><h3>One meaning, everywhere</h3><p>A symbol means the same thing on every screen, for children and grown-ups.</p></div></li>
+      <li><Symbol name="star" size={56} /><div><h3>Colours mean something</h3><p>Hibiscus pink is signing. Green is go and done. Gold is stars and reading.</p></div></li>
+      <li><Symbol name="listen" size={56} /><div><h3>Heard and signed, too</h3><p>Next, each symbol gets a spoken word and a short ASL clip.</p></div></li>
+    </ul>
+  </Band>
+
+  {byFamily.map((f, i) => (
+    <Band tone={tones[i]} eyebrow="Family" title={f.name}>
+      <ul class="sym-grid">
+        {f.items.map((k) => (
+          <li>
+            <Symbol name={k} size={72} />
+            <b>{SYMBOLS[k].word}</b>
+            <span>{SYMBOLS[k].meaning}</span>
+          </li>
+        ))}
+      </ul>
+    </Band>
+  ))}
+
+  <Band eyebrow="Help us" title="Does a symbol confuse you?">
+    <p>These are a first draft. Tell us which ones are hard to understand. <a href={u("/about/#contact")}>Send us a message</a>.</p>
+  </Band>
+</Base>
+
+<style>
+  .sym-rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
+  }
+  .sym-rules li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .sym-rules h3,
+  .sym-rules p {
+    margin: 0 0 0.25rem;
+  }
+  .sym-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  .sym-grid li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 1rem 0.75rem;
+    box-shadow: 5px 5px 0 var(--marigold);
+  }
+  .sym-grid b {
+    font-size: 1.1rem;
+  }
+  .sym-grid span {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+</style>

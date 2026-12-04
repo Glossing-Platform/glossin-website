@@ -17,6 +17,7 @@ only for the phone menu.
 | `/publishers` | ASL editions: the nine production steps, rights, contact |
 | `/revive-learning` | Revive Learning, the parent company: brands, the workbook loop, booklets, teaching, family quotes, free evaluation |
 | `/revive-learning/booklets` | Sight-word booklets ($5.99), order form and the free sight-word check |
+| `/symbols` | The GLOSSIN symbol library: 44 symbols, the four rules, a feedback link |
 | `/create` | Creative talent: roles, how it works, certification bonus points, the application (Google Form) |
 | `/capture-days` | Planned community capture days at JCCC |
 | `/about` | Founder, principles, what GLOSSIN is not, contact |

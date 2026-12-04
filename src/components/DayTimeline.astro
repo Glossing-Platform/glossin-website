@@ -1,18 +1,20 @@
 ---
+import Symbol from "./Symbol.astro";
+import type { SymbolName } from "../lib/symbols";
 // Families: "A day on GLOSSIN". A gold dot runs along a rhythm line while each moment lifts in turn.
-const moments = [
-  ["After school", "Pick a book", "Only stories that fit your child's grade, just right first."],
-  ["5 minutes", "Read it their way", "Watch it signed, read along, read alone, or show a teacher."],
-  ["5 minutes", "Learn three signs", "New words from the story, with the sign for each one."],
-  ["Bedtime", "Earn a star", "Stars and owl outfits, earned by reading, never bought."],
-  ["Next day", "See the reply", "A GLOSSIN teacher's video note on the reading, with captions."],
+const moments: [string, string, string, SymbolName][] = [
+  ["After school", "Pick a book", "Only stories that fit your child's grade, just right first.", "my-books"],
+  ["5 minutes", "Read it their way", "Watch it signed, read along, read alone, or show a teacher.", "read"],
+  ["5 minutes", "Learn three signs", "New words from the story, with the sign for each one.", "sign"],
+  ["Bedtime", "Earn a star", "Stars and owl outfits, earned by reading, never bought.", "star"],
+  ["Next day", "See the reply", "A GLOSSIN teacher's video note on the reading, with captions.", "video-reply"],
 ];
 ---
 <div class="day-wrap">
   <span class="runner" aria-hidden="true"></span>
   <ol class="day">
-    {moments.map(([time, title, body]) => (
-      <li><span class="time">{time}</span><b>{title}</b><small>{body}</small></li>
+    {moments.map(([time, title, body, sym]) => (
+      <li><span class="time">{time}</span><Symbol name={sym} size={48} class="day-sym" /><b>{title}</b><small>{body}</small></li>
     ))}
   </ol>
 </div>

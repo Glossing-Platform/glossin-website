@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Symbol from "../components/Symbol.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import { SIGNED_VIDEOS } from "../lib/site";
@@ -50,9 +51,9 @@ import Ticker from "../components/Ticker.astro";
 
   <Band tone="tint-sky" eyebrow="What your child does" title="The reading path, one step at a time.">
     <ol class="steps count-3">
-      <li><span class="num" aria-hidden="true">1</span><h3>Reads a story at their level</h3><p>Only books on or below their grade, from Pre-K to Grade 7, each signed in ASL.</p></li>
-      <li><span class="num" aria-hidden="true">2</span><h3>Follows the path</h3><p>ABCs from the letter workbook, Phonics one section at a time, Sight Words games, Fluency, then Think after a reading at 90% or more.</p></li>
-      <li><span class="num" aria-hidden="true">3</span><h3>Shows a teacher</h3><p>Signs the story on camera or reads it out loud. A person scores it, never only a computer.</p></li>
+      <li><span class="num" aria-hidden="true">1</span><Symbol name="read" size={56} class="step-sym" /><h3>Reads a story at their level</h3><p>Only books on or below their grade, from Pre-K to Grade 7, each signed in ASL.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><Symbol name="letters" size={56} class="step-sym" /><h3>Follows the path</h3><p>ABCs from the letter workbook, Phonics one section at a time, Sight Words games, Fluency, then Think after a reading at 90% or more.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><Symbol name="show-teacher" size={56} class="step-sym" /><h3>Shows a teacher</h3><p>Signs the story on camera or reads it out loud. A person scores it, never only a computer.</p></li>
     </ol>
   </Band>
 

@@ -385,3 +385,36 @@ main {
     display: none;
   }
 }
+
+/* ---------- GLOSSIN symbols: always next to their word ---------- */
+.sym {
+  flex-shrink: 0;
+  overflow: visible;
+}
+.sym-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.menu-group ul a {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+.menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.nav-narrow .sym-link {
+  min-height: 48px;
+  gap: 0.65rem;
+}
+.step-sym {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.day-sym {
+  display: block;
+  margin: 0.2rem 0;
+}
