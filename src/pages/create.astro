@@ -2,8 +2,8 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
-import FormLink from "../components/FormLink.astro";
-import { SIGNED_VIDEOS, GOOGLE_FORMS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
+import ApplyForm from "../components/ApplyForm.astro";
+import { SIGNED_VIDEOS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
 import { u } from "../lib/url";
 import Roles from "../components/Roles.astro";
 import JobTicker from "../components/JobTicker.astro";
@@ -60,6 +60,6 @@ import Ticker from "../components/Ticker.astro";
         </li>
       ))}
     </ul>
-    <div class="actions"><FormLink href={GOOGLE_FORMS.creatorApplication} label="Apply" /></div>
+    <ApplyForm />
   </Band>
 </Base>

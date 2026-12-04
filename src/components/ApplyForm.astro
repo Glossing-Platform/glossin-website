@@ -1,0 +1,328 @@
+---
+// "Create with GLOSSIN" application, filled in on the site itself.
+// Sends JSON to FORM_ENDPOINTS.creatorApplication (a Google Apps Script web app that adds a row to
+// GLOSSIN's Google Sheet and emails the team; see docs/TALENT_SIGNUPS.md).
+// With no endpoint set, falls back to the Google Form link (or "opens soon").
+import FormLink from "./FormLink.astro";
+import { FORM_ENDPOINTS, GOOGLE_FORMS, ROLES, STORY_LENGTHS } from "../lib/site";
+
+const endpoint = FORM_ENDPOINTS.creatorApplication;
+---
+{endpoint ? (
+  <form class="apply-form" id="apply-form" data-endpoint={endpoint} novalidate>
+    <fieldset>
+      <legend>What do you do? <span class="req">(required)</span></legend>
+      <div class="choice-grid">
+        {ROLES.map((role) => (
+          <label class="choice">
+            <input type="radio" name="role" value={role.id} required />
+            <span><strong>{role.name}</strong><small>{role.blurb}</small></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <label>Your name <span class="req">(required)</span>
+        <input name="name" autocomplete="name" required maxlength="120" />
+      </label>
+      <label>Email <span class="req">(required)</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="200" />
+      </label>
+    </div>
+    <div class="row">
+      <label>City and state
+        <input name="location" autocomplete="address-level2" maxlength="120" />
+      </label>
+      <label>Link to your work, reel or a signed sample
+        <input name="link" type="url" inputmode="url" placeholder="https://" maxlength="500" />
+      </label>
+    </div>
+
+    <fieldset data-only="storyteller" hidden>
+      <legend>How long a story can you sign? <span class="req">(required for storytellers)</span></legend>
+      <div class="choice-row">
+        {STORY_LENGTHS.map((l) => (
+          <label class="pill"><input type="radio" name="storyLength" value={l.id} /> {l.label}</label>
+        ))}
+      </div>
+    </fieldset>
+
+    {ROLES.map((role) => (
+      <fieldset data-only={role.id} hidden>
+        <legend>Certifications you hold <span class="hint">Each one earns bonus points in review. We'll ask for proof before approval.</span></legend>
+        <div class="choice-col">
+          {role.certifications.map((c) => (
+            <label class="check">
+              <input type="checkbox" name="certifications" value={c.label} data-points={c.points} />
+              <span>{c.label}</span> <span class="points-tag">+{c.points}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <label>Anything else we should know?
+      <textarea name="notes" rows="4" maxlength="2000"></textarea>
+    </label>
+
+    <!-- Bots fill this; people never see it. -->
+    <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+
+    <label class="check consent">
+      <input type="checkbox" name="consent" required />
+      <span>I agree that GLOSSIN keeps this application to review it. I can ask for it to be deleted at any time. <span class="req">(required)</span></span>
+    </label>
+
+    <p class="form-error" role="alert" hidden></p>
+    <button class="button" type="submit">Send my application</button>
+  </form>
+) : (
+  <FormLink href={GOOGLE_FORMS.creatorApplication} label="Apply" />
+)}
+<div class="apply-done" id="apply-done" tabindex="-1" hidden>
+  <h3>Thank you.</h3>
+  <p>Our team reads every application and will reply by email.</p>
+</div>
+
+<script>
+  const form = document.getElementById("apply-form") as HTMLFormElement | null;
+  if (form) {
+    const done = document.getElementById("apply-done")!;
+    const error = form.querySelector<HTMLParagraphElement>(".form-error")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+
+    const showRole = () => {
+      const role = (form.elements.namedItem("role") as RadioNodeList).value;
+      form.querySelectorAll<HTMLFieldSetElement>("[data-only]").forEach((fs) => {
+        const on = fs.dataset.only === role;
+        fs.hidden = !on;
+        // Hidden answers from another role are never sent.
+        if (!on) fs.querySelectorAll("input").forEach((i) => (i.checked = false));
+      });
+    };
+    form.addEventListener("change", (e) => {
+      if ((e.target as HTMLInputElement).name === "role") showRole();
+    });
+
+    const fail = (message: string, focus?: Element | null) => {
+      error.textContent = message;
+      error.hidden = false;
+      (focus as HTMLElement | null)?.focus();
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      const data = new FormData(form);
+      const role = String(data.get("role") ?? "");
+      if (!role) return fail("Please choose what you do.", form.querySelector("input[name=role]"));
+      for (const name of ["name", "email", "link"]) {
+        const input = form.elements.namedItem(name) as HTMLInputElement;
+        if (!input.checkValidity()) {
+          const what = name === "link" ? "a full link starting with https://" : name === "email" ? "a working email" : "your name";
+          return fail(`Please enter ${what}.`, input);
+        }
+      }
+      if (role === "storyteller" && !data.get("storyLength"))
+        return fail("Please choose how long a story you can sign.", form.querySelector("input[name=storyLength]"));
+      if (!data.get("consent")) return fail("Please tick the consent box so we can keep your application.", form.elements.namedItem("consent") as Element);
+
+      const certs = [...form.querySelectorAll<HTMLInputElement>("input[name=certifications]:checked")];
+      const payload = {
+        form: "creator-application",
+        role,
+        name: String(data.get("name")).trim(),
+        email: String(data.get("email")).trim(),
+        location: String(data.get("location") ?? "").trim(),
+        link: String(data.get("link") ?? "").trim(),
+        storyLength: String(data.get("storyLength") ?? ""),
+        certifications: certs.map((c) => c.value),
+        bonusPoints: certs.reduce((sum, c) => sum + Number(c.dataset.points), 0),
+        notes: String(data.get("notes") ?? "").trim(),
+        website: String(data.get("website") ?? ""),
+        consent: true,
+        page: location.href,
+      };
+
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        // text/plain keeps this a "simple" request, which Apps Script accepts without a CORS preflight.
+        const res = await fetch(form.dataset.endpoint!, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+        const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (!res.ok || !body.ok) throw new Error(body.error || "not saved");
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        fail("Sorry, that didn't send. Please try again in a minute.");
+        button.disabled = false;
+        button.textContent = "Send my application";
+      }
+    });
+  }
+</script>
+
+<style>
+  .apply-form,
+  .apply-done {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 760px;
+    margin-top: 2rem;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius, 20px);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    text-align: left;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  fieldset[hidden] {
+    display: none;
+  }
+  legend {
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+    padding: 0;
+  }
+  .hint {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .req {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 700;
+  }
+  input:not([type="radio"], [type="checkbox"]),
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--page);
+    color: var(--ink);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .choice-grid {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  .choice {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 0.75rem;
+    cursor: pointer;
+    font-weight: 400;
+  }
+  .choice:has(input:checked) {
+    border-color: var(--action);
+    background: var(--mint-tint);
+  }
+  .choice strong,
+  .choice small {
+    display: block;
+  }
+  .choice small {
+    color: var(--muted);
+  }
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pill {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .pill:has(input:checked) {
+    border-color: var(--action);
+    background: var(--mint-tint);
+  }
+  .choice-col {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .check {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-weight: 400;
+  }
+  input[type="radio"],
+  input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.15rem;
+    accent-color: var(--action);
+    flex: none;
+  }
+  .consent {
+    border-top: 2px dashed var(--line);
+    padding-top: 1rem;
+  }
+  .trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-error {
+    margin: 0;
+    color: var(--peach-ink);
+    font-weight: 700;
+  }
+  .apply-form .button {
+    justify-self: start;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+  .apply-form .button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+  .apply-done h3 {
+    margin: 0;
+  }
+  .apply-done p {
+    margin: 0;
+  }
+</style>

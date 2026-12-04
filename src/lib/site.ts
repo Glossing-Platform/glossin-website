@@ -146,6 +146,13 @@ export const GOOGLE_FORMS = {
   readingEvaluation: "",
 } as const;
 
+// Forms filled in on the site itself (2026-12-04). Each is a Google Apps Script web app URL
+// (https://script.google.com/macros/s/.../exec) that adds a row to GLOSSIN's Google Sheet and emails the
+// team; setup in docs/TALENT_SIGNUPS.md. While empty, the page falls back to GOOGLE_FORMS.
+export const FORM_ENDPOINTS = {
+  creatorApplication: "",
+} as const;
+
 // Signed videos for the signing overlay, GLOSSIN tech for every digital book and page.
 // Fill src (MP4), captions (WebVTT) and poster (still) as each is recorded;
 // an empty src shows a labelled stand-in, never someone else's video.

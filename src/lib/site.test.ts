@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOOGLE_FORMS, HERO_ART, PLANS, PRODUCTION_STEPS, ROLES, SAMPLE_PAGE, SIGNED_VIDEOS } from "./site";
+import { FORM_ENDPOINTS, GOOGLE_FORMS, HERO_ART, PLANS, PRODUCTION_STEPS, ROLES, SAMPLE_PAGE, SIGNED_VIDEOS } from "./site";
 
 describe("site facts", () => {
   it("has the three plans at their prices", () => {
@@ -19,6 +19,11 @@ describe("site facts", () => {
   it("only links forms to Google Forms", () => {
     for (const link of Object.values(GOOGLE_FORMS)) {
       if (link) expect(link).toMatch(/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
+    }
+  });
+  it("only sends on-site forms to a Google Apps Script web app", () => {
+    for (const url of Object.values(FORM_ENDPOINTS)) {
+      if (url) expect(url).toMatch(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/);
     }
   });
   it("keeps the sample page's line the same as its signed video caption", () => {
