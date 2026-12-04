@@ -110,3 +110,24 @@
 .band-dark .more a:hover {
   color: var(--sky-tint);
 }
+
+/* Open Hands: violet always means signing. Signer frames, the ASL bubble and the stand-in use Signing Violet. */
+:root {
+  --signing: #5b3fd9;
+  --signing-light: #b4a3ff;
+  --signing-soft: #efeafd;
+  --signer-frame: #2a2350;
+}
+.corners {
+  border-color: var(--signing);
+}
+.hero-dark .corners {
+  border-color: var(--signing-light);
+}
+.ask-asl summary {
+  background: var(--signer-frame);
+}
+.signer-soon {
+  background: radial-gradient(circle at 50% 35%, #4a2fc0 0%, var(--signer-frame) 72%);
+  color: #e2dafc;
+}
