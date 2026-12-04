@@ -49,7 +49,7 @@ import Ticker from "../components/Ticker.astro";
     </ul>
   </Band>
 
-  <Band id="apply" tone="tint-mint" eyebrow="Apply" title="Certifications earn bonus points." intro={`The application asks what you do, your name and email, your city (optional), a link to your work or a signed sample, and, for storytellers, how long a story you can sign: ${STORY_LENGTHS.map((l) => l.label.toLowerCase()).join(", ")}. We'll ask for proof before approval, and point values may change after review.`}>
+  <Band id="apply" tone="tint-mint" eyebrow="Apply" title="Certifications earn bonus points." intro={`The form takes about five minutes. It asks what you do, your name and email, and a link to your work or a signed sample. Storytellers also pick how long a story they can sign: ${STORY_LENGTHS.map((l) => l.label.toLowerCase()).join(", ")}. We'll ask for proof of certifications before approval, and point values may change.`}>
     <ul class="cards">
       {ROLES.map((role) => (
         <li>

@@ -21,8 +21,8 @@ export const PLANS: Plan[] = [
     price: "$0",
     summary: "Read together every day.",
     features: [
-      "Leveled stories, each signed in ASL",
-      "Her reading path: ABCs, Phonics, Fluency, Think",
+      "Leveled stories, each getting its ASL edition",
+      "Your child's reading path: ABCs, Phonics, Sight Words, Fluency and Think",
       "The Owl guide, in sign and pictures",
       "Plain-words progress for grown-ups",
     ],
@@ -125,10 +125,10 @@ export const STORY_LENGTHS = [
 
 export const PRODUCTION_STEPS = [
   ["Rights", "Text, illustration, translation and video rights are recorded separately and confirmed."],
-  ["Gloss", "The text is glossed into ASL units: signs, fingerspelling, explanations, classifiers, facial grammar and pauses."],
+  ["Gloss", "The story is planned sign by sign: the signs, the fingerspelling, the facial expressions and the pauses."],
   ["Script", "A signing script for each page, written for its audience."],
   ["Record", "A Deaf storyteller records with a teleprompter, or uploads video."],
-  ["Captions", "Timed captions, exported as WebVTT."],
+  ["Captions", "Timed captions that work in any video player."],
   ["Voice-over", "Optional, for hearing families: a human narrator, or an AI draft a person approves."],
   ["Deaf review", "Reviewers watch the script and video side by side and leave timestamped notes."],
   ["Approval", "Our Deaf experts approve the edition."],

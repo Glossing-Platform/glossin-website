@@ -22,5 +22,5 @@ const tips = new Set([4, 8, 12, 16, 20]);
       <circle cx={x} cy={y} r={tips.has(i) ? 5.5 : 4.5} class={tips.has(i) ? "tip" : undefined} style={`animation-delay:${(i * 0.11).toFixed(2)}s`} />
     ))}
   </svg>
-  <span class="readout" aria-hidden="true">21 points · adults only</span>
+  <span class="readout" aria-hidden="true">Adults only</span>
 </figure>

@@ -6,19 +6,19 @@ import { SIGNED_VIDEOS } from "../lib/site";
 import { u } from "../lib/url";
 import HandCapture from "../components/HandCapture.astro";
 ---
-<Base title="Capture days" description="Community capture days at Johnson County Community College: Deaf signers help build an open, Deaf-led ASL resource.">
+<Base title="Capture days" description="Community capture days: Deaf signers help build an open, Deaf-led ASL resource.">
   <Hero
     tone="hero-health"
     eyebrow="Community capture days · planned"
     title="Help build an open ASL resource, led by Deaf signers."
     mark="open"
-    lede="We're planning community days in the Johnson County Community College motion-capture studio, with native Deaf signers and ASL students from JCCC and the University of Kansas."
+    lede="We're planning community days in a college motion-capture studio, with native Deaf signers and local ASL students."
     video={SIGNED_VIDEOS.captureDays}
     videoLabel="Capture days, in ASL"
     actions={[{ href: u("/about/#contact"), label: "Tell me when dates are set" }]}
   />
 
-  <Band eyebrow="What we'll build together" title="Open, and governed by Deaf people." intro="Released openly under the Apache-2.0 licence, with Deaf people deciding how it's governed.">
+  <Band eyebrow="What we'll build together" title="Open, and governed by Deaf people." intro="Released openly under the Apache-2.0 license, with Deaf people deciding how it's governed.">
     <div class="capture">
     <HandCapture />
     <ul class="checklist">
@@ -37,6 +37,6 @@ import HandCapture from "../components/HandCapture.astro";
       <li>Each choice is in writing, and you can change it later, except for copies already released openly</li>
       <li>Signers are credited</li>
     </ul>
-    <p class="note">Dates, pay and studio details will be posted here once JCCC confirms them.</p>
+    <p class="note">Dates, pay and studio details will be posted here once the studio confirms them.</p>
   </Band>
 </Base>

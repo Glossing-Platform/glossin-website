@@ -110,8 +110,8 @@ export type Grade = keyof typeof SIGHT_WORDS;
 
 /** The checker's note for a share of words known (0-100). Same cut points as revivelearning.org; calmer words. */
 export function checkerNote(pct: number): { level: "strong" | "good" | "gap" | "support"; text: string } {
-  if (pct >= 90) return { level: "strong", text: "Right on track for this list. Keep practising with the booklet's fluency and puzzle pages." };
-  if (pct >= 70) return { level: "good", text: "A good start. Practise the words below for ten minutes a day and check again in a few weeks." };
+  if (pct >= 90) return { level: "strong", text: "Right on track for this list. Keep practicing with the booklet's fluency and puzzle pages." };
+  if (pct >= 70) return { level: "good", text: "A good start. Practice the words below for ten minutes a day and check again in a few weeks." };
   if (pct >= 50) return { level: "gap", text: "There's a gap worth closing. A free reading evaluation shows the full picture and what to do next." };
   return { level: "support", text: "Your child would benefit from targeted support, and it can be done. Book a free reading evaluation for a plan." };
 }

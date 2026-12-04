@@ -18,10 +18,10 @@ const path = [
   { name: "Think", pct: 0, state: "Opens at 90%", bg: "var(--tint)" },
 ];
 const stages = [
-  ["Rights", "Confirmed", "done"],
-  ["Gloss", "Units marked", "done"],
-  ["Script", "Approved", "done"],
-  ["Record", "Storyteller signing", "now"],
+  ["Rights", "Checked", "done"],
+  ["Signs", "Planned", "done"],
+  ["Script", "Ready", "done"],
+  ["Signing", "On camera now", "now"],
   ["Captions", "Waiting", ""],
   ["Voice-over", "Optional", ""],
   ["Deaf review", "Waiting", ""],
@@ -59,7 +59,7 @@ const jobs = [
       </div>
 
       <div class="tour-panel panel-path">
-        <div class="tour-head"><h3>A path that opens in order</h3><p>Each step unlocks the next, and Think opens after a reading at 90%.</p></div>
+        <div class="tour-head"><h3>A path that opens in order</h3><p>Each step unlocks the next. Think (understanding what they read) opens after a reading at 90%.</p></div>
         <ul class="path">
           {path.map((p) => (
             <li>
