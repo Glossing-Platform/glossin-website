@@ -11,15 +11,15 @@ const byFamily = SYMBOL_FAMILIES.map((f) => ({
   ...f,
   items: (Object.keys(SYMBOLS) as SymbolName[]).filter((k) => SYMBOLS[k].family === f.id),
 }));
-const tones = ["", "tint-sun", "", "tint-sky", "", "tint-mint", ""] as const;
+const tones = ["", "tint-sun", "", "tint-sky", "", "tint-mint", "", "tint-sun"] as const;
 ---
-<Base title="Our symbols" description="GLOSSIN's symbols help children who can't read yet, and grown-ups who find reading hard, find their way. Each symbol has one meaning and always comes with its word.">
+<Base title="Our symbols" description="GLOSSIN's symbols help children who can't read yet, grown-ups who find reading hard, and Deaf children and adults find their way. Each symbol has one meaning and always comes with its word.">
   <Hero
     eyebrow="Symbols"
     title="Pictures that point the way."
     mark="way."
     calm
-    lede="Many children using GLOSSIN can't read yet, and many grown-ups find reading hard. So every button pairs a symbol with its word. Each symbol means one thing, everywhere."
+    lede="Many children using GLOSSIN can't read yet, many grown-ups find reading hard, and many of our children and adults are Deaf. So every button pairs a symbol with its word, and nothing depends on sound. Each symbol means one thing, everywhere."
   />
 
   <Band eyebrow="The rules" title="Four promises.">
