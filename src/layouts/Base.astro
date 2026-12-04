@@ -5,8 +5,10 @@ import "../styles/site.css";
 import "../styles/glossin.css";
 import "../styles/vibrant.css";
 import "../styles/fresh.css";
+import "../styles/stage.css";
 import Signed from "../components/Signed.astro";
 import Symbol from "../components/Symbol.astro";
+import GrainWave from "../components/GrainWave.astro";
 import type { SymbolName } from "../lib/symbols";
 import { SIGNED_VIDEOS, GOOGLE_FORMS } from "../lib/site";
 import { stripBase, u } from "../lib/url";
@@ -50,6 +52,20 @@ const NAV: (Link | Group)[] = [
   },
 ];
 const isGroup = (item: Link | Group): item is Group => "links" in item;
+// Footer columns: the menu groups, plus an Access column (after the Nclusive footer, 2026-12-04).
+const ACCESS: Group = {
+  label: "Access",
+  links: [
+    { href: "/#meet-us", label: "Meet us in ASL" },
+    { href: "/try", label: "Try a page" },
+    { href: "/symbols", label: "GLOSSIN symbols" },
+    { href: "/accessibility", label: "Accessibility" },
+  ],
+};
+const FOOT_COLUMNS: Group[] = [
+  ...NAV.filter(isGroup).map((g) => ({ ...g, links: g.links.filter((l) => l.href !== "/accessibility") })),
+  ACCESS,
+];
 const isCurrent = (href: string) => path === href;
 ---
 <!doctype html>
@@ -158,6 +174,7 @@ const isCurrent = (href: string) => path === href;
     </aside>
 
     <footer class="foot">
+      <GrainWave variant="foot" />
       <div class="inner">
         <div class="foot-brand">
           <a class="brand" href={u("/")}>
@@ -165,12 +182,15 @@ const isCurrent = (href: string) => path === href;
           </a>
           <p>Reading for hearing and Deaf families. Every story is getting its own ASL edition, signed by a Deaf storyteller.</p>
         </div>
-        <nav aria-label="Footer">
-          <ul>
-            {NAV.flatMap((item) => (isGroup(item) ? item.links : [item])).map((link) => (
-              <li><a href={u(link.href)}>{link.label}</a></li>
-            ))}
-          </ul>
+        <nav class="foot-nav" aria-label="Footer">
+          {FOOT_COLUMNS.map((col) => (
+            <div class="foot-col">
+              <h2 class="foot-head">{col.label}</h2>
+              <ul>
+                {col.links.map((link) => <li><a href={u(link.href)}>{link.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
         </nav>
         <p class="fine"><img class="fine-badge" src={u("/revive/revive-learning-badge.svg")} alt="" width="32" height="32" />GLOSSIN is a <a href="https://revivelearning.org">Revive Learning</a> company. © {new Date().getFullYear()} Revive Learning.</p>
       </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOOGLE_FORMS, PLANS, PRODUCTION_STEPS, ROLES } from "./site";
+import { GOOGLE_FORMS, HERO_ART, PLANS, PRODUCTION_STEPS, ROLES, SAMPLE_PAGE, SIGNED_VIDEOS } from "./site";
 
 describe("site facts", () => {
   it("has the three plans at their prices", () => {
@@ -20,5 +20,11 @@ describe("site facts", () => {
     for (const link of Object.values(GOOGLE_FORMS)) {
       if (link) expect(link).toMatch(/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
     }
+  });
+  it("keeps the sample page's line the same as its signed video caption", () => {
+    expect(SIGNED_VIDEOS.sample.caption).toBe(SAMPLE_PAGE.line);
+  });
+  it("draws the hero art from story pictures", () => {
+    for (const slug of HERO_ART) expect(slug).toMatch(/^(k|g1p?)-[a-z-]+-p\d$/);
   });
 });

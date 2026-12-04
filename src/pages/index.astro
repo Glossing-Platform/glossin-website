@@ -1,11 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Symbol from "../components/Symbol.astro";
-import Hero from "../components/Hero.astro";
+import StageHero from "../components/StageHero.astro";
 import Band from "../components/Band.astro";
 import Framed from "../components/Framed.astro";
 import StoryShelf from "../components/StoryShelf.astro";
-import ReaderDemo from "../components/ReaderDemo.astro";
+import OnePage from "../components/OnePage.astro";
+import MeetInAsl from "../components/MeetInAsl.astro";
+import GrainWave from "../components/GrainWave.astro";
+import FinalCta from "../components/FinalCta.astro";
 import InsideTour from "../components/InsideTour.astro";
 import Ticker from "../components/Ticker.astro";
 import SpinBadge from "../components/SpinBadge.astro";
@@ -20,13 +23,11 @@ const quiz = [
 ];
 ---
 <Base title="GLOSSIN" description="GLOSSIN helps hearing and Deaf children learn to read. Every story is signed in ASL by a Deaf storyteller, with captions.">
-  <Hero
+  <StageHero
     eyebrow="For hearing and Deaf families"
-    title="Every book signed. Every child reading."
-    mark="signed"
+    title="Every book signed."
+    soft="Every child reading."
     lede={`GLOSSIN's ${STORY_COUNT} leveled stories teach children to read, and every one is getting its own American Sign Language edition, signed by a Deaf storyteller, with captions. Hearing families read in English and are warmly invited to learn ASL along the way.`}
-    video={SIGNED_VIDEOS.welcome}
-    videoLabel="Welcome to GLOSSIN, in ASL"
     chips={{ label: "We are:", links: [
       { href: u("/families/#deaf"), label: "A Deaf family", symbol: "sign" },
       { href: u("/families/#hearing"), label: "A hearing family", symbol: "listen" },
@@ -46,7 +47,7 @@ const quiz = [
     <div class="inner">
       <div class="explainer-text">
         <p class="explainer-badge">For every story</p>
-        <h2>Read it, watch it signed, show your teacher.</h2>
+        <h2>Read it, watch it signed,<br /><span class="soft">show your teacher.</span></h2>
         <p class="intro">Each story opens the way your child reads best. The same page has the words, the pictures and a Deaf storyteller signing it.</p>
         <div class="explainer-flow">
           <ul aria-label="What we start from">
@@ -102,11 +103,15 @@ const quiz = [
     </div>
   </section>
 
-  <ReaderDemo />
+  <OnePage />
+
+  <GrainWave />
+
+  <MeetInAsl />
 
   <InsideTour />
 
-  <Band tone="tint-sky" eyebrow="Is it for us?" title="Answer four questions. Find out in 20 seconds.">
+  <Band tone="tint-sky" eyebrow="Is it for us?" title="Answer four questions." soft="Find out in 20 seconds.">
     <div class="quiz">
       <ol class="quiz-questions">
         {quiz.map((question, index) => (
@@ -135,7 +140,7 @@ const quiz = [
     </div>
   </Band>
 
-  <Band eyebrow="What's in it for you" title="What changes for your family.">
+  <Band eyebrow="What's in it for you" title="What changes" soft="for your family.">
     <ul class="tiles">
       <li>
         <strong class="tile-value" data-count={STORY_COUNT}>{STORY_COUNT}</strong>
@@ -164,7 +169,7 @@ const quiz = [
     </ul>
   </Band>
 
-  <Band tone="tint-sun" eyebrow="Who it's for" title="One library, two ways in.">
+  <Band tone="tint-sun" eyebrow="Who it's for" title="One library," soft="two ways in.">
     <ul class="cards audiences">
       <li class="aud-deaf" id="deaf">
         <span class="chip chip-deaf">Deaf families</span>
@@ -187,7 +192,7 @@ const quiz = [
     </ul>
   </Band>
 
-  <Band tone="tint-mint" eyebrow="How it works" title="A person checks the reading, every time.">
+  <Band tone="tint-mint" eyebrow="How it works" title="A person checks the reading," soft="every time.">
     <ol class="steps count-4">
       <li><span class="num" aria-hidden="true">1</span><Symbol name="my-books" size={56} class="step-sym" /><h3>Pick a book that fits</h3><p>Only stories on or below your child's grade, starting with the ones that are just right.</p></li>
       <li><span class="num" aria-hidden="true">2</span><Symbol name="read" size={56} class="step-sym" /><h3>Read it your way</h3><p>Watch it signed, read along, read alone, or show your teacher by signing or reading out loud.</p></li>
@@ -208,4 +213,6 @@ const quiz = [
       </div>
     </div>
   </section>
+
+  <FinalCta />
 </Base>

@@ -1,0 +1,78 @@
+---
+// Home page hero, after the Nclusive design (2026-12-04): the headline sits on a full-screen moving picture.
+// When the signed hero video is recorded it plays here, softly blurred behind glass slats. Until then the
+// Greg Swims pictures drift behind the headline, and a small note says the signed video is on the way, so the
+// page never pretends to have ASL it doesn't have yet. A pause button stops all movement; reduced motion
+// starts paused.
+import Symbol from "./Symbol.astro";
+import type { SymbolName } from "../lib/symbols";
+import { HERO_ART, SIGNED_VIDEOS } from "../lib/site";
+import { u } from "../lib/url";
+
+type Action = { href: string; label: string; symbol?: SymbolName };
+interface Props {
+  eyebrow: string;
+  /** First headline line, in cream. */
+  title: string;
+  /** Second headline line, in a softer tone. */
+  soft?: string;
+  lede: string;
+  actions?: Action[];
+  chips?: { label: string; links: Action[] };
+}
+const { eyebrow, title, soft, lede, actions = [], chips } = Astro.props;
+const video = SIGNED_VIDEOS.hero;
+---
+<section class="stage" aria-labelledby="stage-title" data-stage>
+  <div class="stage-media" aria-hidden="true">
+    {video.src ? (
+      <video class="stage-video" autoplay muted loop playsinline preload="auto" poster={video.poster ? u(video.poster) : undefined}>
+        <source src={u(video.src)} type="video/mp4" />
+      </video>
+    ) : (
+      HERO_ART.map((slug, i) => (
+        <img class="stage-art" src={u(`/stories/${slug}.webp`)} alt="" width="640" height="400" decoding="async" loading={i === 0 ? "eager" : "lazy"} style={`animation-delay: ${i * 6}s`} />
+      ))
+    )}
+    <span class="stage-slats"></span>
+    <span class="stage-shade"></span>
+  </div>
+  <div class="inner">
+    <p class="stage-eyebrow">{eyebrow}</p>
+    <h1 id="stage-title">{title}{soft && <><br /><span class="soft">{soft}</span></>}</h1>
+    <p class="stage-lede">{lede}</p>
+    {chips && (
+      <div class="stage-chips">
+        <p class="chips-label">{chips.label}</p>
+        <ul>
+          {chips.links.map((link) => <li><a class="sym-link" href={link.href}>{link.symbol && <Symbol name={link.symbol} size={28} />}{link.label}</a></li>)}
+        </ul>
+      </div>
+    )}
+    {actions.length > 0 && (
+      <div class="actions">
+        {actions.map((link, i) => <a class:list={[i === 0 ? "button" : "button stage-quiet"]} href={link.href}>{link.label}</a>)}
+      </div>
+    )}
+  </div>
+  {!video.src && <p class="stage-note">Pictures from <i>Greg Swims</i>, a GLOSSIN story. The signed video is on the way.</p>}
+  <button class="stage-pause" type="button" aria-pressed="false" data-stage-pause>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" /></svg>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" /></svg>
+    <span class="visually-hidden">Pause the moving background</span>
+  </button>
+</section>
+<script>
+  for (const stage of document.querySelectorAll<HTMLElement>("[data-stage]")) {
+    const button = stage.querySelector<HTMLButtonElement>("[data-stage-pause]");
+    const video = stage.querySelector<HTMLVideoElement>(".stage-video");
+    if (!button) continue;
+    const set = (paused: boolean) => {
+      stage.classList.toggle("paused", paused);
+      button.setAttribute("aria-pressed", String(paused));
+      if (video) void (paused ? video.pause() : video.play().catch(() => undefined));
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) set(true);
+    button.addEventListener("click", () => set(!stage.classList.contains("paused")));
+  }
+</script>

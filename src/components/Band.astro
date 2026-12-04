@@ -5,18 +5,20 @@ interface Props {
   id?: string;
   eyebrow?: string;
   title?: string;
+  /** Second headline line in a softer tone (two-tone headings, after the Nclusive design). */
+  soft?: string;
   intro?: string;
   tone?: "" | "tint-sky" | "tint-sun" | "tint-mint" | "band-dark";
   extra?: string;
 }
-const { id, eyebrow, title, intro, tone = "", extra = "" } = Astro.props;
+const { id, eyebrow, title, soft, intro, tone = "", extra = "" } = Astro.props;
 ---
 <section id={id} class:list={["band", tone, extra]}>
   <div class="inner">
     {(eyebrow || title || intro) && (
       <header class="section-head">
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-        {title && <h2>{title}</h2>}
+        {title && <h2>{title}{soft && <><br /><span class="soft">{soft}</span></>}</h2>}
         {intro && <p class="intro">{intro}</p>}
       </header>
     )}

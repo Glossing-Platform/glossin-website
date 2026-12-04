@@ -1,0 +1,18 @@
+---
+// The sample page the home page's QR code opens: one story page, four ways in, sized for a phone.
+import Base from "../layouts/Base.astro";
+import OnePage from "../components/OnePage.astro";
+import { u } from "../lib/url";
+---
+<Base title="Try a page" description="One page from a GLOSSIN story: read it, hear it read aloud, watch it signed in ASL, with a coaching card for grown-ups in Spanish.">
+  <OnePage qr={false} as="h1" />
+  <section class="band try-next">
+    <div class="inner">
+      <p class="intro">Every story on GLOSSIN opens these four ways, at your child's level.</p>
+      <div class="actions">
+        <a class="button" href={u("/plans/#start")}>Start free</a>
+        <a class="button quiet" href={u("/families")}>See how it works</a>
+      </div>
+    </div>
+  </section>
+</Base>

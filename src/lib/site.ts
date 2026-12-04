@@ -158,6 +158,10 @@ export const SIGNED_VIDEOS = {
   create: { src: "", captions: "", poster: "", caption: "Join us as a storyteller, artist or maker." },
   captureDays: { src: "", captions: "", poster: "", caption: "Help us build an open ASL resource." },
   about: { src: "", captions: "", poster: "", caption: "Here's why we built GLOSSIN." },
+  /** Plays full-screen, softly blurred, behind the home page headline. */
+  hero: { src: "", captions: "", poster: "", caption: "A GLOSSIN story, signed in ASL." },
+  /** The sample page: Greg Swims, page 1. */
+  sample: { src: "", captions: "", poster: "", caption: "Greg swims in the pool." },
 } satisfies Record<string, SignedVideo>;
 
 // Covers shown on the home page's story shelf and in the tour (files in public/stories/).
@@ -178,10 +182,23 @@ export const SHOWCASE_STORIES = [
   { slug: "k-eva-likes", title: "Eva Likes", level: "Kindergarten" },
 ] as const;
 
-// The animated reader on the home page: the first four pages of Greg Swims.
-export const DEMO_PAGES = [
-  "Greg swims in the pool.",
-  "Greg sees a fan.",
-  "Greg dives into the pool.",
-  "Greg sees a crab.",
-] as const;
+// Story pictures that drift behind the home page headline until the signed hero video is recorded.
+export const HERO_ART = ["k-greg-swims-p1", "k-greg-swims-p2", "k-greg-swims-p3", "k-greg-swims-p4"] as const;
+
+// "Read, hear, or sign one page": Greg Swims, page 1, four ways in.
+// Spanish is for grown-ups only (coaching copy), never a translated story.
+export const SAMPLE_PAGE = {
+  story: "Greg Swims",
+  level: "Kindergarten",
+  image: "k-greg-swims-p1",
+  line: "Greg swims in the pool.",
+  grownUps: {
+    title: "Para los adultos",
+    steps: [
+      "Lean juntos. Señale cada palabra mientras su hijo lee.",
+      "Miren el dibujo. Pregunte: ¿Dónde nada Greg?",
+      "Vean la historia en ASL y copien juntos la seña de NADAR.",
+    ],
+    english: "For grown-ups, in Spanish: read together and point to each word, look at the picture and ask where Greg swims, then watch it in ASL and copy the sign for SWIM together.",
+  },
+} as const;

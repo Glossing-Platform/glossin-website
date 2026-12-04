@@ -1,0 +1,135 @@
+---
+// "Read, hear, or sign one page", after the Nclusive "Read, listen, or watch from one scan" design (2026-12-04).
+// One real story page, four ways in, as tabs: the words, read aloud with each word lighting up, the ASL
+// video (the owl holds its place until it's recorded), and a coaching card for grown-ups in Spanish.
+// Spanish stays grown-up copy only; the story itself is never translated.
+import Symbol from "./Symbol.astro";
+import Signed from "./Signed.astro";
+import QrCode from "./QrCode.astro";
+import type { SymbolName } from "../lib/symbols";
+import { SAMPLE_PAGE, SIGNED_VIDEOS } from "../lib/site";
+import { u } from "../lib/url";
+
+interface Props {
+  /** Show the "Try it on your phone" QR card beside the page (the home page does; /try itself doesn't). */
+  qr?: boolean;
+  /** The section's own heading level: h2 on the home page, h1 on /try. */
+  as?: "h1" | "h2";
+}
+const { qr = true, as: Heading = "h2" } = Astro.props;
+const tabs: { id: string; symbol: SymbolName; label: string; note: string; lang?: string }[] = [
+  { id: "read", symbol: "read-myself", label: "Read it", note: "The words, big and clear" },
+  { id: "hear", symbol: "read-with-me", label: "Hear it", note: "Read aloud, word by word" },
+  { id: "sign", symbol: "watch-signed", label: "Sign it", note: "A Deaf storyteller signs the page" },
+  { id: "adults", symbol: "grown-up", label: "Para adultos", note: "Coaching for grown-ups, in Spanish", lang: "es" },
+];
+const words = SAMPLE_PAGE.line.split(" ");
+const picture = u(`/stories/${SAMPLE_PAGE.image}.webp`);
+---
+<section class="band onepage" aria-labelledby="onepage-title" id="one-page">
+  <div class="inner">
+    <header class="section-head">
+      <p class="eyebrow">See it work</p>
+      <Heading id="onepage-title">Read, hear, or sign<br /><span class="soft">one page.</span></Heading>
+      <p class="intro">One real page from <i>{SAMPLE_PAGE.story}</i>. Pick a way in. Every story on GLOSSIN opens these four ways.</p>
+    </header>
+    <div class="onepage-grid" data-onepage>
+      <div class="onepage-tabs" role="tablist" aria-label="Ways into the page" aria-orientation="vertical">
+        {tabs.map((tab, i) => (
+          <button type="button" role="tab" id={`op-tab-${tab.id}`} aria-controls={`op-panel-${tab.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? "0" : "-1"}>
+            <Symbol name={tab.symbol} size={40} />
+            <span class="op-tab-text"><span class="op-tab-label" lang={tab.lang}>{tab.label}</span><span class="op-tab-note">{tab.note}</span></span>
+          </button>
+        ))}
+      </div>
+      <div class="onepage-card">
+        <p class="op-chip">{SAMPLE_PAGE.story} · {SAMPLE_PAGE.level} · page 1</p>
+        <div class="op-panel" role="tabpanel" id="op-panel-read" aria-labelledby="op-tab-read" tabindex="0">
+          <img src={picture} alt="Greg swimming in a blue pool." width="640" height="400" loading="lazy" decoding="async" />
+          <p class="op-line">{SAMPLE_PAGE.line}</p>
+        </div>
+        <div class="op-panel" role="tabpanel" id="op-panel-hear" aria-labelledby="op-tab-hear" tabindex="0" hidden>
+          <img src={picture} alt="" width="640" height="400" loading="lazy" decoding="async" />
+          <p class="op-line" data-op-words>{words.map((w) => <><span>{w}</span>{" "}</>)}</p>
+          <div class="op-hear">
+            <button type="button" class="button sym-link" data-op-play><Symbol name="read-aloud" size={28} />Read it to me</button>
+            <p class="op-small" data-op-voice>Read aloud by your device's own voice.</p>
+          </div>
+        </div>
+        <div class="op-panel" role="tabpanel" id="op-panel-sign" aria-labelledby="op-tab-sign" tabindex="0" hidden>
+          <div class="op-signer"><Signed video={SIGNED_VIDEOS.sample} label={`${SAMPLE_PAGE.story}, page 1, in ASL`} controls /></div>
+          <p class="op-line">{SAMPLE_PAGE.line}</p>
+        </div>
+        <div class="op-panel op-adults" role="tabpanel" id="op-panel-adults" aria-labelledby="op-tab-adults" tabindex="0" hidden>
+          <h3 lang="es">{SAMPLE_PAGE.grownUps.title}</h3>
+          <ol lang="es">{SAMPLE_PAGE.grownUps.steps.map((s) => <li>{s}</li>)}</ol>
+          <p class="op-small">{SAMPLE_PAGE.grownUps.english}</p>
+        </div>
+      </div>
+    </div>
+    {qr && (
+      <div class="qr-card">
+        <div class="qr-tile"><QrCode path="/try" label="QR code that opens this sample page on your phone" /></div>
+        <div class="qr-text">
+          <h3>Try it on your phone.</h3>
+          <p>Scan the code to open this page on a phone or tablet. Soon, every page of our <a href={u("/revive-learning/booklets")}>sight-word booklets</a> will carry a code like this one, opening that page signed.</p>
+          <a class="button quiet sym-link" href={u("/try")}><Symbol name="next" size={28} />Open the sample page</a>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-onepage]")) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const stopVoice = () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      root.querySelectorAll("[data-op-words] span").forEach((s) => s.classList.remove("on"));
+    };
+    const select = (tab: HTMLButtonElement, focus = true) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
+        if (panel) panel.hidden = !on;
+      }
+      stopVoice();
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length]!); }
+        if (e.key === "Home") { e.preventDefault(); select(tabs[0]!); }
+        if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1]!); }
+      });
+    });
+
+    // "Hear it": the device's voice reads the line and each word lights up as it's spoken.
+    const play = root.querySelector<HTMLButtonElement>("[data-op-play]");
+    const note = root.querySelector<HTMLElement>("[data-op-voice]");
+    const spans = Array.from(root.querySelectorAll<HTMLElement>("[data-op-words] span"));
+    if (!("speechSynthesis" in window)) {
+      if (play) play.hidden = true;
+      if (note) note.textContent = "This browser can't read aloud. In the GLOSSIN app, every page has its own read-aloud.";
+    } else if (play) {
+      play.addEventListener("click", () => {
+        stopVoice();
+        const text = spans.map((s) => s.textContent).join(" ");
+        const say = new SpeechSynthesisUtterance(text);
+        say.lang = "en-US";
+        say.rate = 0.8;
+        const starts = spans.reduce<number[]>((acc, s, i) => [...acc, i === 0 ? 0 : acc[i - 1]! + spans[i - 1]!.textContent!.length + 1], []);
+        say.onboundary = (ev) => {
+          if (ev.name && ev.name !== "word") return;
+          const idx = starts.findLastIndex((st) => st <= ev.charIndex);
+          spans.forEach((s, i) => s.classList.toggle("on", i === idx));
+        };
+        say.onend = () => spans.forEach((s) => s.classList.remove("on"));
+        window.speechSynthesis.speak(say);
+      });
+    }
+  }
+</script>

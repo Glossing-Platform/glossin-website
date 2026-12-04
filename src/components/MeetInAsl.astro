@@ -1,0 +1,32 @@
+---
+// "Meet us in ASL", after Nclusive's founder block (2026-12-04), without naming anyone: the site speaks as GLOSSIN.
+import Framed from "./Framed.astro";
+import Symbol from "./Symbol.astro";
+import { SIGNED_VIDEOS } from "../lib/site";
+import { u } from "../lib/url";
+---
+<section class="band meet-asl" id="meet-us" aria-labelledby="meet-asl-title">
+  <div class="inner">
+    <div class="meet-text">
+      <p class="eyebrow">Why GLOSSIN</p>
+      <h2 id="meet-asl-title">A story isn't shared<br /><span class="soft">until everyone can hold it.</span></h2>
+      <div class="meet-cols">
+        <div>
+          <h3>Made for real moments</h3>
+          <p>Bedtime, the car ride, the waiting room. Children's books are written for hearing readers, not for a Deaf child, a parent learning to sign, or a grandparent who finds reading hard.</p>
+        </div>
+        <div>
+          <h3>Built on years of reading work</h3>
+          <p>GLOSSIN grew out of Revive Learning's reading work with families since 2014, so every child can read, and every family can join in.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="button sym-link" href={u("/about")}><Symbol name="read" size={28} />Our story</a>
+        <a class="button quiet sym-link" href="#meet-us-video"><Symbol name="watch-signed" size={28} />Meet us in ASL</a>
+      </div>
+    </div>
+    <div class="meet-video" id="meet-us-video">
+      <Framed video={SIGNED_VIDEOS.welcome} label="Welcome to GLOSSIN, in ASL" />
+    </div>
+  </div>
+</section>
