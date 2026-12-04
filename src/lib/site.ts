@@ -1,5 +1,5 @@
 // Facts the site repeats. Keep them here so the pages never disagree.
-// Story count: Eniola Dove's Read2Think stories in the local database on 2026-12-03.
+// Story count: GLOSSIN's leveled stories in the content database on 2026-12-03.
 
 export const STORY_COUNT = 449;
 
@@ -13,7 +13,7 @@ export type Plan = {
   highlight?: boolean;
 };
 
-// Eniola's 1.0 prices (user decision, 2026-12-03).
+// Plan prices (founder decision, 2026-12-03).
 export const PLANS: Plan[] = [
   {
     id: "free",
@@ -21,7 +21,7 @@ export const PLANS: Plan[] = [
     price: "$0",
     summary: "Read together every day.",
     features: [
-      "Eniola's leveled stories, each signed in ASL",
+      "Leveled stories, each signed in ASL",
       "Her reading path: ABCs, Phonics, Fluency, Think",
       "The Owl guide, in sign and pictures",
       "Plain-words progress for grown-ups",
@@ -35,7 +35,7 @@ export const PLANS: Plan[] = [
     summary: "A person reviews every reading.",
     features: [
       "Everything in Free",
-      "Eniola or a GLOSSIN tutor reviews each signed or read-aloud reading",
+      "A GLOSSIN teacher or tutor reviews each signed or read-aloud reading",
       "A video reply for your child, with captions",
       "A shareable summary for teachers or doctors",
     ],
@@ -46,7 +46,7 @@ export const PLANS: Plan[] = [
     name: "Review + Live",
     price: "$20",
     per: "month",
-    summary: "Add live time with Eniola or a tutor.",
+    summary: "Add live time with a GLOSSIN teacher or tutor.",
     features: [
       "Everything in Review",
       "A 30-minute pool of live sessions each month",
@@ -58,7 +58,7 @@ export const PLANS: Plan[] = [
 
 export type Role = { id: string; name: string; blurb: string; certifications: { label: string; points: number }[] };
 
-// Creative talent roles (user, 2026-12-03). Point values are proposed until Eniola confirms them.
+// Creative talent roles (user, 2026-12-03). Point values are proposed until confirmed.
 export const ROLES: Role[] = [
   {
     id: "storyteller",
@@ -131,7 +131,7 @@ export const PRODUCTION_STEPS = [
   ["Captions", "Timed captions, exported as WebVTT."],
   ["Voice-over", "Optional, for hearing families: a human narrator, or an AI draft a person approves."],
   ["Deaf review", "Reviewers watch the script and video side by side and leave timestamped notes."],
-  ["Approval", "Eniola approves the edition."],
+  ["Approval", "Our Deaf experts approve the edition."],
   ["Publish", "It goes live, credited to the author, publisher and storyteller."],
 ] as const;
 
@@ -143,16 +143,16 @@ export const GOOGLE_FORMS = {
   contact: "",
 } as const;
 
-// Eniola's signed videos (user, 2026-12-03: "we will replace the videos with Eniola"). The signing overlay is
-// GLOSSIN tech for every digital book and page. Fill src (MP4), captions (WebVTT) and poster (still) as she records;
+// Signed videos for the signing overlay, GLOSSIN tech for every digital book and page.
+// Fill src (MP4), captions (WebVTT) and poster (still) as each is recorded;
 // an empty src shows a labelled stand-in, never someone else's video.
 export type SignedVideo = { src: string; captions: string; poster: string; caption: string };
 
-export const ENIOLA_VIDEOS = {
+export const SIGNED_VIDEOS = {
   welcome: { src: "", captions: "", poster: "", caption: "Welcome to GLOSSIN. Every book signed. Every child reading." },
   families: { src: "", captions: "", poster: "", caption: "Here's how GLOSSIN works for your family." },
   publishers: { src: "", captions: "", poster: "", caption: "Let's give your books an ASL edition." },
   create: { src: "", captions: "", poster: "", caption: "Join us as a storyteller, artist or maker." },
   captureDays: { src: "", captions: "", poster: "", caption: "Help us build an open ASL resource." },
-  about: { src: "", captions: "", poster: "", caption: "Hi, I'm Eniola. Here's why we built GLOSSIN." },
+  about: { src: "", captions: "", poster: "", caption: "Here's why we built GLOSSIN." },
 } satisfies Record<string, SignedVideo>;

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GOOGLE_FORMS, PLANS, PRODUCTION_STEPS, ROLES } from "./site";
 
 describe("site facts", () => {
-  it("has Eniola's three plans at her prices", () => {
+  it("has the three plans at their prices", () => {
     expect(PLANS.map((p) => [p.name, p.price])).toEqual([
       ["Free", "$0"],
       ["Review", "$10"],

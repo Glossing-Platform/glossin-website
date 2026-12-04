@@ -8,7 +8,7 @@ site). Until a link is set, its button on the site says the form opens soon.
 
 - **Settings → Responses:** turn on *Collect email addresses* (choose *Responder input*, so people
   don't need a Google account), and leave *Limit to 1 response* off so no sign-in is required.
-- **Responses → Link to Sheets:** so Eniola's team can sort and track replies.
+- **Responses → Link to Sheets:** so the GLOSSIN team can sort and track replies.
 - **Description:** add a link to an ASL video of the form, signed and captioned, once it's recorded.
 - **Make questions required** where marked (required).
 
@@ -33,7 +33,7 @@ storyteller. Every application is read by a person. It takes about five minutes.
 | 8 | Consent | Checkboxes (one box) | I agree that GLOSSIN keeps this application to review it. I can ask for it to be deleted at any time. | Yes |
 
 **Question 6 options, with the proposed points.** Keep the points out of the form; reviewers add them
-from this table. They're proposed until Eniola confirms them.
+from this table. They're proposed until confirmed.
 
 | Role | Certification | Points |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ from this table. They're proposed until Eniola confirms them.
 Tip: write the options as "Role: certification" (for example "ASL storyteller: RID certification (NIC or
 CDI)") so one checkbox list covers every role.
 
-**Confirmation message:** Thank you. Eniola's team reads every application and will reply by email.
+**Confirmation message:** Thank you. The GLOSSIN team reads every application and will reply by email.
 
 ---
 

@@ -1,10 +1,10 @@
 ---
 // The frame around every page, in the overlay design: header with disclosure menus (no JavaScript), footer,
-// and the "Ask in ASL" bubble, where Eniola signs a welcome on every page.
+// and the "Ask in ASL" bubble, with a signed welcome on every page.
 import "../styles/site.css";
 import "../styles/glossin.css";
 import Signed from "../components/Signed.astro";
-import { ENIOLA_VIDEOS, GOOGLE_FORMS } from "../lib/site";
+import { SIGNED_VIDEOS, GOOGLE_FORMS } from "../lib/site";
 import { stripBase, u } from "../lib/url";
 
 interface Props {
@@ -130,7 +130,7 @@ const isCurrent = (href: string) => path === href;
     <aside class="ask-asl-wrap" aria-label="Ask in ASL">
       <details class="ask-asl">
         <summary>
-          <Signed video={ENIOLA_VIDEOS.welcome} label="Eniola welcomes you in ASL" compact />
+          <Signed video={SIGNED_VIDEOS.welcome} label="Welcome to GLOSSIN, in ASL" compact />
           <span class="ask-asl-pill">Meet GLOSSIN in ASL</span>
           <span class="ask-asl-badge" aria-hidden="true">ASL</span>
           <span class="ask-asl-x" aria-hidden="true"></span>
@@ -165,7 +165,7 @@ const isCurrent = (href: string) => path === href;
             ))}
           </ul>
         </nav>
-        <p class="fine">© {new Date().getFullYear()} GLOSSIN. Stories by Eniola Dove.</p>
+        <p class="fine">© {new Date().getFullYear()} GLOSSIN.</p>
       </div>
     </footer>
   </body>

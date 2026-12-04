@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import FormLink from "../components/FormLink.astro";
-import { ENIOLA_VIDEOS, GOOGLE_FORMS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
+import { SIGNED_VIDEOS, GOOGLE_FORMS, ROLES, STORY_COUNT, STORY_LENGTHS } from "../lib/site";
 import { u } from "../lib/url";
 ---
 <Base title="Create with us" description="Paid, credited work for ASL storytellers, illustrators, designers, game makers and animators helping hearing and Deaf children read.">
@@ -11,9 +11,9 @@ import { u } from "../lib/url";
     tone="hero-dark"
     eyebrow="Create with GLOSSIN"
     title="Bring children's books to life in ASL."
-    lede={`Every one of Eniola Dove's ${STORY_COUNT} stories is getting an ASL translation. We need Deaf storytellers and creative people to help, and every job is paid and credited.`}
-    video={ENIOLA_VIDEOS.create}
-    videoLabel="Eniola invites storytellers and artists, in ASL"
+    lede={`Every one of GLOSSIN's ${STORY_COUNT} stories is getting an ASL translation. We need Deaf storytellers and creative people to help, and every job is paid and credited.`}
+    video={SIGNED_VIDEOS.create}
+    videoLabel="Create with GLOSSIN, in ASL"
     actions={[{ href: u("/create/#apply"), label: "Apply" }]}
   />
 
@@ -28,9 +28,9 @@ import { u } from "../lib/url";
   <Band tone="tint-sun" eyebrow="How it works" title="Apply once, then claim paid jobs.">
     <ol class="steps count-4">
       <li><span class="num" aria-hidden="true">1</span><h3>Apply</h3><p>A short form, about five minutes.</p></li>
-      <li><span class="num" aria-hidden="true">2</span><h3>Eniola reviews it</h3><p>Your sample or portfolio, references and certifications. Anyone whose work children see also has a background check.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Our team reviews it</h3><p>Your sample or portfolio, references and certifications. Anyone whose work children see also has a background check.</p></li>
       <li><span class="num" aria-hidden="true">3</span><h3>Your profile goes live</h3><p>Inside GLOSSIN, so our team can match you with work.</p></li>
-      <li><span class="num" aria-hidden="true">4</span><h3>Claim paid jobs</h3><p>From Eniola's job board, or take ones she assigns to you.</p></li>
+      <li><span class="num" aria-hidden="true">4</span><h3>Claim paid jobs</h3><p>From the GLOSSIN job board, or take ones we assign to you.</p></li>
     </ol>
   </Band>
 
@@ -44,7 +44,7 @@ import { u } from "../lib/url";
     </ul>
   </Band>
 
-  <Band id="apply" tone="tint-mint" eyebrow="Apply" title="Certifications earn bonus points." intro={`The application asks what you do, your name and email, your city (optional), a link to your work or a signed sample, and, for storytellers, how long a story you can sign: ${STORY_LENGTHS.map((l) => l.label.toLowerCase()).join(", ")}. We'll ask for proof before approval, and point values may change after Eniola's review.`}>
+  <Band id="apply" tone="tint-mint" eyebrow="Apply" title="Certifications earn bonus points." intro={`The application asks what you do, your name and email, your city (optional), a link to your work or a signed sample, and, for storytellers, how long a story you can sign: ${STORY_LENGTHS.map((l) => l.label.toLowerCase()).join(", ")}. We'll ask for proof before approval, and point values may change after review.`}>
     <ul class="cards">
       {ROLES.map((role) => (
         <li>

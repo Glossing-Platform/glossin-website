@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import Framed from "../components/Framed.astro";
-import { ENIOLA_VIDEOS, STORY_COUNT } from "../lib/site";
+import { SIGNED_VIDEOS, STORY_COUNT } from "../lib/site";
 import { u } from "../lib/url";
 
 const quiz = [
@@ -17,9 +17,9 @@ const quiz = [
   <Hero
     eyebrow="For hearing and Deaf families"
     title="Every book signed. Every child reading."
-    lede={`Eniola Dove's ${STORY_COUNT} leveled stories teach children to read, and every one is signed in American Sign Language by a Deaf storyteller, with captions. Hearing families read in English and are warmly invited to learn ASL along the way.`}
-    video={ENIOLA_VIDEOS.welcome}
-    videoLabel="Eniola welcomes you to GLOSSIN in ASL"
+    lede={`GLOSSIN's ${STORY_COUNT} leveled stories teach children to read, and every one is signed in American Sign Language by a Deaf storyteller, with captions. Hearing families read in English and are warmly invited to learn ASL along the way.`}
+    video={SIGNED_VIDEOS.welcome}
+    videoLabel="Welcome to GLOSSIN, in ASL"
     chips={{ label: "We are:", links: [
       { href: u("/families/#deaf"), label: "A Deaf family" },
       { href: u("/families/#hearing"), label: "A hearing family" },
@@ -39,7 +39,7 @@ const quiz = [
         <p class="intro">Each story opens the way your child reads best. The same page has the words, the pictures and a Deaf storyteller signing it.</p>
         <div class="explainer-flow">
           <ul aria-label="What we start from">
-            <li class="file">Eniola's stories</li>
+            <li class="file">Leveled stories</li>
             <li class="file">Pre-K to Grade 7</li>
           </ul>
           <span class="flow-arrow" aria-hidden="true">→</span>
@@ -62,12 +62,12 @@ const quiz = [
           </li>
           <li>
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3.5 9 2.5 2.5L16 9.5" /></svg></span>
-            <div><h3>People check the reading</h3><p>Eniola or a GLOSSIN tutor reviews readings and replies by video. Children never need to speak to move forward.</p></div>
+            <div><h3>People check the reading</h3><p>A GLOSSIN teacher or tutor reviews readings and replies by video. Children never need to speak to move forward.</p></div>
           </li>
         </ul>
       </div>
       <div class="explainer-side">
-        <Framed video={ENIOLA_VIDEOS.families} label="Eniola shows how a story works, in ASL" />
+        <Framed video={SIGNED_VIDEOS.families} label="How a story works, in ASL" />
         <div class="explainer-offer">
           <div class="offer-lead">
             <p>Start with</p>
@@ -124,7 +124,7 @@ const quiz = [
       <li>
         <strong class="tile-value">{STORY_COUNT}</strong>
         <h3>Stories, each signed</h3>
-        <p>Eniola's leveled stories, every one with its own ASL translation by a Deaf storyteller.</p>
+        <p>Leveled stories, every one with its own ASL translation by a Deaf storyteller.</p>
         <p class="more"><a href={u("/families")}>How reading works →</a></p>
       </li>
       <li>
@@ -136,7 +136,7 @@ const quiz = [
       <li>
         <strong class="tile-value">1 person</strong>
         <h3>Reviews every reading</h3>
-        <p>On the Review plan, Eniola or a tutor watches each reading and replies by video.</p>
+        <p>On the Review plan, a GLOSSIN teacher or tutor watches each reading and replies by video.</p>
         <p class="more"><a href={u("/plans")}>See the plans →</a></p>
       </li>
       <li>
@@ -175,7 +175,7 @@ const quiz = [
     <ol class="steps count-4">
       <li><span class="num" aria-hidden="true">1</span><h3>Pick a book that fits</h3><p>Only stories on or below your child's grade, starting with the ones that are just right.</p></li>
       <li><span class="num" aria-hidden="true">2</span><h3>Read it your way</h3><p>Watch it signed, read along, read alone, or show your teacher by signing or reading out loud.</p></li>
-      <li><span class="num" aria-hidden="true">3</span><h3>A person reviews it</h3><p>Eniola or a GLOSSIN tutor watches and replies by video, with captions.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>A person reviews it</h3><p>A GLOSSIN teacher or tutor watches and replies by video, with captions.</p></li>
       <li><span class="num" aria-hidden="true">4</span><h3>You see where things stand</h3><p>Level, skills and the next step in plain words, with a summary to share.</p></li>
     </ol>
   </Band>

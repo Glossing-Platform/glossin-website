@@ -3,15 +3,15 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { ENIOLA_VIDEOS } from "../lib/site";
+import { SIGNED_VIDEOS } from "../lib/site";
 ---
-<Base title="About" description="GLOSSIN is founded by Eniola Dove and led by Deaf people. Our principles, and what GLOSSIN is not.">
+<Base title="About" description="GLOSSIN is led by Deaf people. Our principles, and what GLOSSIN is not.">
   <Hero
     eyebrow="About GLOSSIN"
     title="Language without barriers."
-    lede="GLOSSIN was founded by Eniola Dove, the curriculum author behind its stories and reading method. She leads its ASL work, and Deaf experts approve everything a child sees."
-    video={ENIOLA_VIDEOS.about}
-    videoLabel="Eniola tells the GLOSSIN story, in ASL"
+    lede="GLOSSIN brings leveled stories, a step-by-step reading method and ASL together, so every child can read. Deaf experts lead our ASL work and approve everything a child sees."
+    video={SIGNED_VIDEOS.about}
+    videoLabel="The GLOSSIN story, in ASL"
   />
 
   <Band eyebrow="What we believe" title="Five things we hold to.">

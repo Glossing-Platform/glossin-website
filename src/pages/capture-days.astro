@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
-import { ENIOLA_VIDEOS } from "../lib/site";
+import { SIGNED_VIDEOS } from "../lib/site";
 import { u } from "../lib/url";
 ---
 <Base title="Capture days" description="Community capture days at Johnson County Community College: Deaf signers help build an open, Deaf-led ASL resource.">
@@ -11,8 +11,8 @@ import { u } from "../lib/url";
     eyebrow="Community capture days · planned"
     title="Help build an open ASL resource, led by Deaf signers."
     lede="We're planning community days in the Johnson County Community College motion-capture studio, with native Deaf signers and ASL students from JCCC and the University of Kansas."
-    video={ENIOLA_VIDEOS.captureDays}
-    videoLabel="Eniola invites signers to capture days, in ASL"
+    video={SIGNED_VIDEOS.captureDays}
+    videoLabel="Capture days, in ASL"
     actions={[{ href: u("/about/#contact"), label: "Tell me when dates are set" }]}
   />
 

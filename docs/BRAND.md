@@ -1,6 +1,6 @@
 # GLOSSIN brand: Highlife
 
-Draft for Eniola's approval (2026-12-03). Founder's direction: no blue and no night ink; Nigerian,
+Draft for approval (2026-12-03). Founder's direction: no blue and no night ink; Nigerian,
 Afrobeats, Caribbean, soca and dancehall; serious, but fun. The full guide, with ramps, contrast checks
 and code, is the "GLOSSIN Highlife" page: https://claude.ai/artifact/Ptxh2i98gsxZ544sSS3uNc (private
 until shared). It replaces the Open Hands palette from earlier the same day.
@@ -29,6 +29,7 @@ blue or navy anywhere (any blue left from an old design is a bug).
 
 **Words:** say Deaf, hard of hearing, hearing; "signed in ASL by a Deaf storyteller"; "learning ASL is
 optional and highly encouraged". Don't say hearing impaired, deaf-mute, or that AI grades a child.
+The website speaks as GLOSSIN ("we", "our team", "a GLOSSIN teacher or tutor") and doesn't name individuals.
 
 On this site, `src/styles/site.css` holds the design's tokens set to these values, and
 `src/styles/glossin.css` adds the signing tokens (`--signing`, `--signer-frame`) and the stripe.

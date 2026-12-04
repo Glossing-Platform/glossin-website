@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { ENIOLA_VIDEOS, PRODUCTION_STEPS } from "../lib/site";
+import { SIGNED_VIDEOS, PRODUCTION_STEPS } from "../lib/site";
 import { u } from "../lib/url";
 ---
 <Base title="For publishers and authors" description="Give your children's books an ASL edition, produced and approved by Deaf people, for hearing and Deaf families.">
@@ -12,12 +12,12 @@ import { u } from "../lib/url";
     eyebrow="Publishers and authors"
     title="Your books, signed in ASL."
     lede="We turn children's books into ASL editions, signed by Deaf storytellers and approved by Deaf reviewers. They reach Deaf families and the hearing families learning to sign with them."
-    video={ENIOLA_VIDEOS.publishers}
-    videoLabel="Eniola explains ASL editions, in ASL"
+    video={SIGNED_VIDEOS.publishers}
+    videoLabel="ASL editions, in ASL"
     actions={[{ href: u("/publishers/#talk"), label: "Start with one title" }]}
   />
 
-  <Band eyebrow="How it works" title="Nine steps from your book to its ASL edition." intro="Nothing reaches a child until Eniola approves it.">
+  <Band eyebrow="How it works" title="Nine steps from your book to its ASL edition." intro="Nothing reaches a child until our Deaf experts approve it.">
     <ol class="steps count-3">
       {PRODUCTION_STEPS.map(([name, detail], i) => (
         <li><span class="num" aria-hidden="true">{i + 1}</span><h3>{name}</h3><p>{detail}</p></li>

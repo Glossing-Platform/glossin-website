@@ -1,6 +1,6 @@
 /* GLOSSIN additions on top of site.css (the shared overlay design). */
 
-/* Until Eniola records a video: a labelled stand-in in the same frame, never someone else's video. */
+/* Until a signed video is recorded: a labelled stand-in in the same frame, never someone else's video. */
 .signer-soon {
   position: relative;
   display: flex;

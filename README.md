@@ -21,6 +21,7 @@ only for the phone menu.
 | `/accessibility`, `/privacy` | Accessibility statement; privacy and children's-safety commitments |
 
 Shared facts (story count, plans, roles, point values, production steps) live in `src/lib/site.ts`.
+The site speaks as GLOSSIN; it doesn't name individuals.
 
 ## Design and the signing overlay
 
@@ -30,7 +31,7 @@ licence files beside them). GLOSSIN additions are in `src/styles/glossin.css`. N
 photos, logos or videos are used.
 
 The signing overlay (the "Ask in ASL" bubble on every page and the framed video in each hero) is GLOSSIN
-tech for every digital book and page. Eniola records the videos: fill `ENIOLA_VIDEOS` in
+tech for every digital book and page. As each signed video is recorded, fill `SIGNED_VIDEOS` in
 `src/lib/site.ts` with each MP4, WebVTT captions and poster (files in `public/video/`). Until then each
 slot shows a labelled stand-in with the English it will sign.
 
@@ -59,7 +60,7 @@ workflow and add the domain in the repository's Pages settings.
 
 ## Before launch
 
-- Eniola records the welcome and page videos (captioned) and they're added to `ENIOLA_VIDEOS`.
+- Record the welcome and page videos (captioned) and add them to `SIGNED_VIDEOS`.
 - Create the two Google Forms and paste their links.
 - Choose a domain (optional); publish the full privacy policy and billing terms.
-- Eniola approves all copy. Certification point values are proposed, not final.
+- Approve all copy. Certification point values are proposed, not final.

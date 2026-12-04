@@ -1,5 +1,5 @@
 ---
-// The design's hero: eyebrow, Fraunces headline, lede, chips, actions, and Eniola signing in the scan-corner frame.
+// The design's hero: eyebrow, Fraunces headline, lede, chips, actions, and the signer in the scan-corner frame.
 import Framed from "./Framed.astro";
 import type { SignedVideo } from "../lib/site";
 
@@ -14,7 +14,7 @@ interface Props {
   chips?: { label: string; links: Action[] };
   tone?: "" | "hero-health" | "hero-gov" | "hero-fin" | "hero-dark";
 }
-const { eyebrow, title, lede, video, videoLabel = "Eniola signs this page in ASL", actions = [], chips, tone = "" } = Astro.props;
+const { eyebrow, title, lede, video, videoLabel = "This page, signed in ASL", actions = [], chips, tone = "" } = Astro.props;
 ---
 <section class:list={["hero", tone, { "with-photo": !!video }]}>
   <div class="inner">

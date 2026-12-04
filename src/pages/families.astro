@@ -2,17 +2,17 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
-import { ENIOLA_VIDEOS } from "../lib/site";
+import { SIGNED_VIDEOS } from "../lib/site";
 import { u } from "../lib/url";
 ---
-<Base title="For families" description="How GLOSSIN works for hearing and Deaf families: leveled stories signed in ASL, Eniola Dove's reading path, and people who review every reading.">
+<Base title="For families" description="How GLOSSIN works for hearing and Deaf families: leveled stories signed in ASL, a step-by-step reading path, and people who review every reading.">
   <Hero
     tone="hero-health"
     eyebrow="For families"
     title="Fifteen to thirty minutes a day, at your child's level."
     lede="GLOSSIN works for hearing and Deaf families. Deaf children read with ASL from the first page. Hearing children read in English, and learning ASL is optional and highly encouraged."
-    video={ENIOLA_VIDEOS.families}
-    videoLabel="Eniola explains GLOSSIN for families, in ASL"
+    video={SIGNED_VIDEOS.families}
+    videoLabel="GLOSSIN for families, in ASL"
     actions={[{ href: u("/plans/#start"), label: "Start free" }, { href: u("/plans"), label: "See the plans" }]}
   />
 
@@ -41,10 +41,10 @@ import { u } from "../lib/url";
     </ul>
   </Band>
 
-  <Band tone="tint-sky" eyebrow="What your child does" title="Eniola's reading path, one step at a time.">
+  <Band tone="tint-sky" eyebrow="What your child does" title="The reading path, one step at a time.">
     <ol class="steps count-3">
       <li><span class="num" aria-hidden="true">1</span><h3>Reads a story at their level</h3><p>Only books on or below their grade, from Pre-K to Grade 7, each signed in ASL.</p></li>
-      <li><span class="num" aria-hidden="true">2</span><h3>Follows her path</h3><p>ABCs from her letter workbook, Phonics one section at a time, Sight Words games, Fluency, then Think after a reading at 90% or more.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Follows the path</h3><p>ABCs from the letter workbook, Phonics one section at a time, Sight Words games, Fluency, then Think after a reading at 90% or more.</p></li>
       <li><span class="num" aria-hidden="true">3</span><h3>Shows a teacher</h3><p>Signs the story on camera or reads it out loud. A person scores it, never only a computer.</p></li>
     </ol>
   </Band>
@@ -54,7 +54,7 @@ import { u } from "../lib/url";
       <li><strong>Today and this week:</strong> one short plan, with a coaching card in ASL video, captions and text</li>
       <li><strong>Where my child stands:</strong> level, skills and next step</li>
       <li><strong>A summary to share</strong> with a teacher or doctor</li>
-      <li><strong>Messages</strong> with Eniola or your tutor, including ASL video</li>
+      <li><strong>Messages</strong> with your GLOSSIN teacher or tutor, including ASL video</li>
     </ul>
   </Band>
 
