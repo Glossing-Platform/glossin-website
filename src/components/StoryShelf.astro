@@ -1,0 +1,27 @@
+---
+// Two rows of real story covers drifting past (paused on hover or focus, still under reduced motion).
+// Each row is listed twice so the loop is seamless; the copy is hidden from screen readers.
+import { SHOWCASE_STORIES } from "../lib/site";
+import { u } from "../lib/url";
+
+const half = Math.ceil(SHOWCASE_STORIES.length / 2);
+const rows = [SHOWCASE_STORIES.slice(0, half), SHOWCASE_STORIES.slice(half)];
+---
+<section class="shelf-band" aria-labelledby="shelf-label">
+  <p class="shelf-label" id="shelf-label">From the GLOSSIN library</p>
+  {rows.map((row, r) => (
+    <div class="shelf-scroll">
+      <ul class:list={["shelf", { reverse: r === 1 }]}>
+        {[...row, ...row].map((story, i) => (
+          <li aria-hidden={i >= row.length ? "true" : undefined}>
+            <img src={u(`/stories/${story.slug}.webp`)} alt="" width="170" height="170" loading="lazy" decoding="async" />
+            <span class="shelf-meta">
+              <span class="shelf-title">{story.title}</span>
+              <span class="shelf-tag">{story.level}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>

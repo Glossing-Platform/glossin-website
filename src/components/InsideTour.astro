@@ -1,0 +1,91 @@
+---
+// "Inside GLOSSIN": a tabbed tour of the product, built from real radio buttons so it works with a keyboard and
+// no JavaScript. The panels are illustrations of the app, not live data.
+import { SHOWCASE_STORIES } from "../lib/site";
+import { u } from "../lib/url";
+
+const tabs = [
+  { id: "tour-library", label: "The library" },
+  { id: "tour-path", label: "The reading path" },
+  { id: "tour-studio", label: "The studio" },
+  { id: "tour-jobs", label: "The job board" },
+];
+const path = [
+  { name: "ABCs", pct: 80, state: "Almost there", bg: "var(--marigold)" },
+  { name: "Phonics", pct: 45, state: "Section 1", bg: "var(--band-mint)" },
+  { name: "Sight Words", pct: 60, state: "Flower Garden", bg: "var(--band-sky)" },
+  { name: "Fluency", pct: 25, state: "Next check", bg: "var(--signing-soft)" },
+  { name: "Think", pct: 0, state: "Opens at 90%", bg: "var(--tint)" },
+];
+const stages = [
+  ["Rights", "Confirmed", "done"],
+  ["Gloss", "Units marked", "done"],
+  ["Script", "Approved", "done"],
+  ["Record", "Storyteller signing", "now"],
+  ["Captions", "Waiting", ""],
+  ["Voice-over", "Optional", ""],
+  ["Deaf review", "Waiting", ""],
+  ["Publish", "Waiting", ""],
+];
+const jobs = [
+  ["ASL translation: Greg Swims", "ASL storyteller · 8 pages", "Open", "open"],
+  ["ASL translation: Atlas the Dog", "ASL storyteller · 5 pages", "Claimed", "claimed"],
+  ["Cover art: Play the Drum", "Illustrator · 1 cover", "In review", "review"],
+  ["Animate pages: I Fly", "Animator · 7 pages", "Open", "open"],
+];
+---
+<section class="band tint-sun" aria-labelledby="inside">
+  <div class="inner">
+    <header class="section-head" data-reveal>
+      <p class="pill-label">Inside GLOSSIN</p>
+      <h2 id="inside">One platform, from the first book to the last sign.</h2>
+      <p class="intro">Families read and sign. Our studio turns stories into ASL editions. Creators claim the work. Take a look around.</p>
+    </header>
+    <div class="tour" data-reveal>
+      <fieldset class="tour-tabs">
+        <legend class="visually-hidden">Choose what to see</legend>
+        {tabs.map((t, i) => (
+          <label for={t.id}><input type="radio" name="tour" id={t.id} checked={i === 0} />{t.label}</label>
+        ))}
+      </fieldset>
+
+      <div class="tour-panel panel-library">
+        <div class="tour-head"><h3>Just right for your child</h3><p>Only books on or below their grade, each with its own ASL edition.</p></div>
+        <ul class="mini-covers">
+          {SHOWCASE_STORIES.slice(0, 6).map((s) => (
+            <li><img src={u(`/stories/${s.slug}.webp`)} alt={`Cover of ${s.title}`} width="120" height="120" loading="lazy" decoding="async" /><span>{s.title}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="tour-panel panel-path">
+        <div class="tour-head"><h3>A path that opens in order</h3><p>Each step unlocks the next, and Think opens after a reading at 90%.</p></div>
+        <ul class="path">
+          {path.map((p) => (
+            <li>
+              <span class="mark-dot" style={`background:${p.bg}`}>{p.name[0]}</span>
+              <span><b>{p.name}</b><span class="bar"><i style={`width:${p.pct}%`}></i></span></span>
+              <span class="state">{p.state}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="tour-panel panel-studio">
+        <div class="tour-head"><h3>Every story, made into an ASL edition</h3><p>Greg Swims, moving through the studio. Deaf reviewers approve before anything is published.</p></div>
+        <ol class="stages">
+          {stages.map(([name, note, cls]) => <li class={cls}>{name}<small>{note}</small></li>)}
+        </ol>
+      </div>
+
+      <div class="tour-panel panel-jobs">
+        <div class="tour-head"><h3>Paid work for creators</h3><p>Approved storytellers and artists claim jobs from our board.</p></div>
+        <ul class="jobs">
+          {jobs.map(([title, meta, status, cls]) => (
+            <li><span><b>{title}</b><small>{meta}</small></span><span class={`status ${cls}`}>{status}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

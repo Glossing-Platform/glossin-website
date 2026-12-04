@@ -152,3 +152,555 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Motion (all of it stops under prefers-reduced-motion) ---------- */
+
+/* Fade-up as sections enter. Elements start visible; the script only hides ones still below the fold. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal-ready [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Floating decor in the hero: stars and open hands, never over text or the signer. */
+.hero {
+  isolation: isolate;
+}
+.floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.floaters span {
+  position: absolute;
+  display: block;
+  animation: bob 7s ease-in-out infinite;
+}
+.floaters svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f1 { left: 50%; top: 14%; width: 30px; height: 30px; }
+.f2 { left: 52%; top: 40%; width: 16px; height: 16px; animation-delay: -2s !important; }
+.f3 { left: 49%; bottom: 14%; width: 38px; height: 38px; animation-delay: -4s !important; }
+.f4 { right: 1.5%; top: 6%; width: 24px; height: 24px; animation-delay: -1s !important; }
+.f5 { right: 1.5%; bottom: 8%; width: 26px; height: 26px; animation-delay: -3s !important; }
+/* Only where the hero has two columns; on narrower screens there's no free space beside the text. */
+@media (max-width: 1239px) {
+  .floaters {
+    display: none;
+  }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+/* ---------- Story shelf: real covers drifting past ---------- */
+.shelf-band {
+  background: var(--page);
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  overflow: hidden;
+}
+.shelf-band .shelf-label {
+  max-width: var(--wide);
+  margin: 0 auto 1rem;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.shelf {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  padding: 0.75rem 0;
+  margin: 0;
+  list-style: none;
+  animation: drift 60s linear infinite;
+}
+.shelf.reverse {
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+.shelf-band:hover .shelf,
+.shelf-band:focus-within .shelf {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.shelf li {
+  width: 170px;
+  flex: none;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--marigold);
+  transform: rotate(-2deg);
+}
+.shelf li:nth-child(even) {
+  transform: rotate(2deg);
+  box-shadow: 5px 5px 0 var(--signing);
+}
+.shelf li:nth-child(3n) {
+  box-shadow: 5px 5px 0 var(--coral);
+}
+.shelf img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.shelf .shelf-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+}
+.shelf .shelf-title {
+  font-weight: 700;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+.shelf .shelf-tag {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--signing-soft);
+  color: var(--signing);
+}
+
+/* ---------- See it work: the animated reader ---------- */
+.demo-panel {
+  background: radial-gradient(circle at 80% 10%, #1a9454 0%, #0b3d26 55%, #072a1a 100%);
+  border-radius: 28px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.demo-panel .rhythm {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+.demo-signer {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 20px;
+  outline: 4px solid var(--signing-light);
+  outline-offset: -4px;
+  background: radial-gradient(circle at 50% 35%, #9c1149 0%, var(--signer-frame) 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #ffd1e3;
+  text-align: center;
+  padding: 1rem;
+}
+.demo-signer svg {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: sign 2.4s ease-in-out infinite;
+}
+@keyframes sign {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-6px); }
+}
+.demo-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.demo-controls span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+}
+.demo-book {
+  position: relative;
+  background: #fffdf8;
+  color: var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--marigold);
+  min-height: 0;
+}
+.demo-page {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.demo-page + .demo-page {
+  position: absolute;
+  inset: 0;
+}
+.demo-page img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--tint);
+}
+.demo-line {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  font-family: var(--font);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+.demo-line span {
+  border-radius: 8px;
+  padding: 0 0.15em;
+}
+/* Four pages cross-fade on a 16s loop; words light up in reading order on each page. */
+.demo-page {
+  animation: page 16s infinite;
+  opacity: 0;
+  background: #fffdf8;
+}
+.demo-page:nth-child(1) { animation-delay: 0s; }
+.demo-page:nth-child(2) { animation-delay: 4s; }
+.demo-page:nth-child(3) { animation-delay: 8s; }
+.demo-page:nth-child(4) { animation-delay: 12s; }
+@keyframes page {
+  0% { opacity: 0; }
+  3%, 25% { opacity: 1; }
+  28%, 100% { opacity: 0; }
+}
+.demo-line span {
+  animation: word 16s infinite;
+}
+/* Each word's delay is set inline: page start + its place in the line. Lit for about half a second. */
+@keyframes word {
+  0%, 2.8% { background: var(--marigold); }
+  3.2%, 100% { background: transparent; }
+}
+.demo-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.demo-caption h2 {
+  color: #ffffff;
+}
+.demo-caption p {
+  color: #e6f5ec;
+}
+.demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.demo-chips li {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+}
+.demo-chips li.on {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+/* ---------- Inside GLOSSIN: tabbed product tour (radio tabs, no JavaScript) ---------- */
+.tour-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.tour-tabs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tour-tabs input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.tour-tabs label:has(input:checked) {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+.tour-tabs label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.tour-panel {
+  display: none;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  box-shadow: 8px 8px 0 var(--band-sun);
+}
+.tour:not(:has(input:checked)) .tour-panel:first-of-type,
+.tour:has(#tour-library:checked) .panel-library,
+.tour:has(#tour-path:checked) .panel-path,
+.tour:has(#tour-studio:checked) .panel-studio,
+.tour:has(#tour-jobs:checked) .panel-jobs {
+  display: block;
+  animation: rise 0.45s ease-out;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.tour-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.tour-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--fs-h3-large);
+}
+.tour-head p {
+  margin: 0;
+  color: var(--muted);
+}
+.mini-covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mini-covers li {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--page);
+}
+.mini-covers img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.mini-covers span {
+  display: block;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.path {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.path li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+.path .mark-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--ink);
+}
+.path .bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.path .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--action);
+  transform-origin: left;
+  animation: fill 1.4s ease-out both;
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.path .state {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.stages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+.stages li {
+  border-radius: 14px;
+  padding: 0.75rem;
+  border: 2px solid var(--line);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.stages li small {
+  font-weight: 500;
+  color: var(--muted);
+}
+.stages li.done {
+  background: var(--mint-tint);
+  border-color: transparent;
+}
+.stages li.now {
+  background: var(--signing-soft);
+  border-color: var(--signing);
+}
+.jobs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.jobs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.jobs li b {
+  display: block;
+}
+.jobs li small {
+  color: var(--muted);
+}
+.jobs .status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.status.open { background: var(--mint-tint); color: var(--mint-ink); }
+.status.claimed { background: var(--signing-soft); color: var(--signing); }
+.status.review { background: var(--sun); color: var(--sun-ink); }
+
+/* Feature label pill, as on Gamma-style feature sections but in Highlife. */
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: var(--fs-caption);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .demo-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-signer {
+    max-width: 260px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaters span,
+  .demo-signer svg,
+  .demo-line span,
+  .path .bar i {
+    animation: none;
+  }
+  .shelf {
+    animation: none;
+  }
+  .shelf-band .shelf-scroll {
+    overflow-x: auto;
+  }
+  .demo-page {
+    animation: none;
+  }
+  .demo-page:first-child {
+    opacity: 1;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tour-panel {
+    animation: none !important;
+  }
+}
+
+/* The label pill keeps its own colors inside the dark demo panel. */
+.demo-caption .pill-label {
+  color: var(--sun-ink);
+  justify-self: start;
+  align-self: flex-start;
+}

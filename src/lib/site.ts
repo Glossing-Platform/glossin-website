@@ -156,3 +156,29 @@ export const SIGNED_VIDEOS = {
   captureDays: { src: "", captions: "", poster: "", caption: "Help us build an open ASL resource." },
   about: { src: "", captions: "", poster: "", caption: "Here's why we built GLOSSIN." },
 } satisfies Record<string, SignedVideo>;
+
+// Covers shown on the home page's story shelf and in the tour (files in public/stories/).
+export const SHOWCASE_STORIES = [
+  { slug: "k-greg-swims", title: "Greg Swims", level: "Kindergarten" },
+  { slug: "k-atlas-the-dog", title: "Atlas the Dog", level: "Kindergarten" },
+  { slug: "g1-apple-picking", title: "Apple Picking", level: "Grade 1" },
+  { slug: "k-i-love-to-play", title: "I Love to Play", level: "Kindergarten" },
+  { slug: "g1p-the-owl-at-night", title: "The Owl at Night", level: "Grade 1" },
+  { slug: "k-my-hats", title: "My Hats", level: "Kindergarten" },
+  { slug: "g1-candy-maker", title: "Candy Maker", level: "Grade 1" },
+  { slug: "k-play-the-drum", title: "Play the Drum", level: "Kindergarten" },
+  { slug: "k-he-helps", title: "He Helps", level: "Kindergarten" },
+  { slug: "g1-claire-and-grandma", title: "Claire and Grandma", level: "Grade 1" },
+  { slug: "k-the-car-race", title: "The Car Race", level: "Kindergarten" },
+  { slug: "k-i-fly", title: "I Fly", level: "Kindergarten" },
+  { slug: "g1p-at-the-beach", title: "At the Beach", level: "Grade 1" },
+  { slug: "k-eva-likes", title: "Eva Likes", level: "Kindergarten" },
+] as const;
+
+// The animated reader on the home page: the first four pages of Greg Swims.
+export const DEMO_PAGES = [
+  "Greg swims in the pool.",
+  "Greg sees a fan.",
+  "Greg dives into the pool.",
+  "Greg sees a crab.",
+] as const;

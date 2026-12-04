@@ -3,6 +3,9 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Band from "../components/Band.astro";
 import Framed from "../components/Framed.astro";
+import StoryShelf from "../components/StoryShelf.astro";
+import ReaderDemo from "../components/ReaderDemo.astro";
+import InsideTour from "../components/InsideTour.astro";
 import { SIGNED_VIDEOS, STORY_COUNT } from "../lib/site";
 import { u } from "../lib/url";
 
@@ -17,7 +20,7 @@ const quiz = [
   <Hero
     eyebrow="For hearing and Deaf families"
     title="Every book signed. Every child reading."
-    lede={`GLOSSIN's ${STORY_COUNT} leveled stories teach children to read, and every one is signed in American Sign Language by a Deaf storyteller, with captions. Hearing families read in English and are warmly invited to learn ASL along the way.`}
+    lede={`GLOSSIN's ${STORY_COUNT} leveled stories teach children to read, and every one is getting its own American Sign Language edition, signed by a Deaf storyteller, with captions. Hearing families read in English and are warmly invited to learn ASL along the way.`}
     video={SIGNED_VIDEOS.welcome}
     videoLabel="Welcome to GLOSSIN, in ASL"
     chips={{ label: "We are:", links: [
@@ -30,6 +33,8 @@ const quiz = [
       { href: u("/families"), label: "See how it works" },
     ]}
   />
+
+  <StoryShelf />
 
   <section class="band explainer">
     <div class="inner">
@@ -75,7 +80,7 @@ const quiz = [
             <p>Every signed story, no credit card.</p>
           </div>
           <ul class="offer-includes" aria-label="What the Free plan includes">
-            <li>Leveled stories, each signed in ASL</li>
+            <li>Leveled stories, each getting an ASL edition</li>
             <li>Her full reading path</li>
             <li>The Owl guide, in sign and pictures</li>
             <li>Plain-words progress for grown-ups</li>
@@ -89,6 +94,10 @@ const quiz = [
       </div>
     </div>
   </section>
+
+  <ReaderDemo />
+
+  <InsideTour />
 
   <Band tone="tint-sky" eyebrow="Is it for us?" title="Answer four questions. Find out in 20 seconds.">
     <div class="quiz">
@@ -123,7 +132,7 @@ const quiz = [
     <ul class="tiles">
       <li>
         <strong class="tile-value">{STORY_COUNT}</strong>
-        <h3>Stories, each signed</h3>
+        <h3>Stories, each getting ASL</h3>
         <p>Leveled stories, every one with its own ASL translation by a Deaf storyteller.</p>
         <p class="more"><a href={u("/families")}>How reading works →</a></p>
       </li>
