@@ -239,11 +239,19 @@ a:hover {
   font-size: var(--fs-body);
   min-height: 44px;
 }
-.mark {
-  width: 2.4rem;
-  height: auto;
-  fill: var(--action);
+.wordmark {
+  display: block;
+  height: 3rem;
+  width: auto;
   flex: none;
+}
+.foot-brand .wordmark {
+  height: 3.4rem;
+}
+@media (max-width: 40rem) {
+  .top .wordmark {
+    height: 2.5rem;
+  }
 }
 .nav-wide {
   margin-left: auto;
