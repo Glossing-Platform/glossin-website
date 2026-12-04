@@ -1,0 +1,434 @@
+---
+// Revive Learning, the parent company: the trusted community side of the hat. GLOSSIN is the fresh side.
+// Replaces revivelearning.org's home page, which will redirect here.
+import Base from "../../layouts/Base.astro";
+import Band from "../../components/Band.astro";
+import FormLink from "../../components/FormLink.astro";
+import { GOOGLE_FORMS } from "../../lib/site";
+import { BOOKLETS, FAMILY_QUOTES, REVIVE_BRANDS, REVIVE_RESULTS } from "../../lib/revive";
+import { u } from "../../lib/url";
+---
+<Base title="Revive Learning" description="Revive Learning is GLOSSIN's parent company: the stories, sight-word booklets and reading teaching families have trusted since 2014.">
+  <section class="hat" aria-labelledby="hat-title">
+    <div class="hat-side hat-revive">
+      <p class="hat-kicker">Revive Learning · our parent company</p>
+      <h1 id="hat-title">Every child is born to read.</h1>
+      <p class="hat-lede">For more than a decade, Revive Learning has given families and teachers the stories, workbooks and know-how to teach reading at home and in class.</p>
+      <ul class="hat-trust" aria-label="Revive Learning at a glance">
+        <li><strong>{REVIVE_RESULTS.rating}★</strong><span>from families</span></li>
+        <li><strong>{REVIVE_RESULTS.families}</strong><span>families helped</span></li>
+        <li><strong>2014</strong><span>Read2Think began</span></li>
+      </ul>
+      <div class="hat-actions">
+        <a class="button" href={u("/revive-learning/#evaluation")}>Book a free reading evaluation</a>
+        <a class="hat-link" href={u("/revive-learning/booklets")}>Sight-word booklets →</a>
+      </div>
+    </div>
+    <div class="hat-side hat-glossin">
+      <p class="hat-kicker">And now</p>
+      <p class="hat-big">GLOSSIN</p>
+      <p>Our new technology, research and creative side: the same stories, with ASL editions for hearing and Deaf families.</p>
+      <a class="hat-link light" href={u("/")}>Meet GLOSSIN →</a>
+    </div>
+  </section>
+
+  <Band eyebrow="One family of brands" title="Two sides of one hat." intro="Revive Learning is the name families and schools know. GLOSSIN is where we build what's next. Every story, book and lesson belongs to Revive Learning.">
+    <ol class="family">
+      {REVIVE_BRANDS.map((b) => (
+        <li>
+          <span class="family-status">{b.status}</span>
+          <h3>{b.name}</h3>
+          <p>{b.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Band>
+
+  <section class="paper" aria-labelledby="sound-title">
+    <div class="inner">
+      <p class="eyebrow">Does this sound familiar?</p>
+      <h2 id="sound-title">Every parent wants to help. Most were never shown how.</h2>
+      <div class="paper-lines">
+        <p><span class="said">"They knew the word yesterday."</span> If a word comes and goes, it was memorized, not learned. There's a clear fix for that.</p>
+        <p><span class="said">"Reading time ends in tears."</span> Frustration and avoidance aren't personality traits. They're reading gaps in disguise.</p>
+        <p><span class="said">"I don't know how to help."</span> You're not supposed to just know. Teaching reading is a skill, and we teach it from the very beginning.</p>
+      </div>
+    </div>
+  </section>
+
+  <Band tone="tint-sun" eyebrow="How it works" title="One loop: the page, then the screen." intro="The workbooks and the online lessons are made together, so each one reinforces the other.">
+    <ol class="loop">
+      <li><span class="loop-n" aria-hidden="true">1</span><h3>Open the workbook</h3><p>Ten minutes together: trace, color, solve a puzzle or read a line aloud. No experience needed.</p></li>
+      <li><span class="loop-n" aria-hidden="true">2</span><h3>Scan the QR code</h3><p>Every section has one. It opens the same words online, in a new format.</p></li>
+      <li><span class="loop-n" aria-hidden="true">3</span><h3>Watch them grow</h3><p>Progress for you, stars for them. Words that felt hard become automatic.</p></li>
+    </ol>
+    <p class="loop-note">Print and online together are ready for Pre-K and Kindergarten. Grades 1 to 6 use the online lessons now; their workbooks are coming.</p>
+  </Band>
+
+  <Band eyebrow="Sight-word booklets" title="Start with a $5.99 booklet.">
+    <ul class="rl-books">
+      {BOOKLETS.map((b) => (
+        <li>
+          <img src={u(b.cover)} alt={`Cover of the ${b.name}`} width="198" height="306" loading="lazy" />
+          <div>
+            <h3>{b.name}</h3>
+            <p>{b.text}</p>
+            <p class="price">{b.price}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p><a class="button" href={u("/revive-learning/booklets")}>See the booklets and check your child's words</a></p>
+  </Band>
+
+  <Band tone="tint-mint" eyebrow="Learn to teach reading" title="We teach the grown-ups, too.">
+    <ul class="teach">
+      <li><h3>Parents</h3><p>The science of reading, broken down for the kitchen table. Workshops, one-on-one coaching and take-home toolkits.</p></li>
+      <li><h3>Teachers</h3><p>Professional development and live workshops on teaching reading step by step.</p></li>
+      <li><h3>Schools and community groups</h3><p>Programs, tutoring support and progress monitoring for your families.</p></li>
+    </ul>
+  </Band>
+
+  <section class="voices" aria-labelledby="voices-title">
+    <div class="inner">
+      <p class="eyebrow">Families say</p>
+      <h2 id="voices-title">Real families, real reading.</h2>
+      <p class="voices-stat"><strong>{REVIVE_RESULTS.monthsAhead} months</strong> ahead: the average reading improvement families have reported.</p>
+      <ul>
+        {FAMILY_QUOTES.map((q) => (
+          <li><blockquote><p>"{q.quote}"</p><footer>{q.who}</footer></blockquote></li>
+        ))}
+      </ul>
+      {REVIVE_RESULTS.source && <p class="voices-source"><a href={REVIVE_RESULTS.source}>How we measure these results</a></p>}
+    </div>
+  </section>
+
+  <Band id="evaluation" eyebrow="Free reading evaluation" title="See exactly where your child is." intro="A free 20-minute evaluation. We'll tell you where your child is and what to do next. No cost, no pressure.">
+    <FormLink href={GOOGLE_FORMS.readingEvaluation} label="Book the free evaluation" />
+  </Band>
+</Base>
+
+<style>
+  .hat {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    min-height: min(78vh, 720px);
+  }
+  .hat-side {
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.1rem;
+  }
+  .hat-revive {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(36, 22, 18, 0.06) 31px 32px),
+      var(--page);
+  }
+  .hat-glossin {
+    position: relative;
+    overflow: hidden;
+    background: var(--royal-deep);
+    color: #ffffff;
+  }
+  .hat-glossin::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: repeating-linear-gradient(180deg, var(--action) 0 22px, var(--marigold) 22px 44px, var(--focus) 44px 66px, var(--coral) 66px 88px);
+  }
+  .hat-kicker {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .hat-glossin .hat-kicker {
+    color: var(--marigold);
+  }
+  .hat h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+    line-height: 1.02;
+    max-width: 12ch;
+  }
+  .hat-lede {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    max-width: 46ch;
+  }
+  .hat-big {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--marigold);
+  }
+  .hat-glossin p {
+    margin: 0;
+    max-width: 34ch;
+  }
+  .hat-trust {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hat-trust li {
+    display: grid;
+    padding: 0.7rem 1.1rem;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hat-trust strong {
+    font-family: var(--display);
+    font-size: 1.7rem;
+    line-height: 1.1;
+  }
+  .hat-trust span {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .hat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+  }
+  .hat-link {
+    font-weight: 700;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hat-link.light {
+    color: #ffffff;
+  }
+  .family {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 3px solid var(--ink);
+  }
+  .family li {
+    padding: 1.5rem 1.5rem 0.5rem 0;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .family li + li {
+    border-left: 1px solid var(--line);
+    padding-left: 1.5rem;
+  }
+  .family h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.9rem;
+  }
+  .family p {
+    margin: 0;
+  }
+  .family-status {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .family li:first-child .family-status {
+    color: var(--focus);
+  }
+  .paper {
+    background: var(--ink);
+    color: #fff8f0;
+    padding: clamp(3rem, 7vw, 5.5rem) 0;
+  }
+  .paper .eyebrow {
+    color: var(--marigold);
+  }
+  .paper h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin: 0 0 2rem;
+    max-width: 22ch;
+    color: #ffffff;
+  }
+  .paper-lines {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 62ch;
+  }
+  .paper-lines p {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+  .said {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    color: var(--marigold);
+  }
+  .loop {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    counter-reset: none;
+  }
+  .loop li {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .loop h3,
+  .loop p {
+    margin: 0;
+  }
+  .loop-n {
+    font-family: var(--display);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--action);
+  }
+  .loop-note {
+    margin: 1.5rem 0 0;
+    color: var(--sun-ink);
+    font-weight: 600;
+  }
+  .rl-books {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .rl-books li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .rl-books img {
+    aspect-ratio: 277 / 429;
+    object-fit: cover;
+    background: #ffffff;
+    width: 150px;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 8px 8px 0 var(--marigold);
+    transform: rotate(-2deg);
+    flex-shrink: 0;
+  }
+  .rl-books li:nth-child(even) img {
+    box-shadow: 8px 8px 0 var(--focus);
+    transform: rotate(2deg);
+  }
+  .rl-books h3,
+  .rl-books p {
+    margin: 0 0 0.4rem;
+  }
+  .price {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+  .teach {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .teach li {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--mint-ink);
+  }
+  .teach h3,
+  .teach p {
+    margin: 0;
+  }
+  .voices {
+    background: var(--peach);
+    padding: clamp(3rem, 7vw, 5rem) 0;
+  }
+  .voices .eyebrow {
+    color: var(--peach-ink);
+  }
+  .voices h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0 0 0.75rem;
+  }
+  .voices-stat {
+    margin: 0 0 2rem;
+    font-size: 1.15rem;
+  }
+  .voices-stat strong {
+    font-family: var(--display);
+    font-size: 2rem;
+  }
+  .voices ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .voices blockquote {
+    background: var(--surface);
+    font-size: 1.05rem;
+    font-weight: 500;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .voices blockquote p {
+    margin: 0;
+  }
+  .voices blockquote footer {
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .hat,
+    .family,
+    .loop,
+    .rl-books,
+    .voices ul {
+      grid-template-columns: 1fr;
+    }
+    .family li + li {
+      border-left: none;
+      border-top: 1px solid var(--line);
+      padding-left: 0;
+    }
+    .teach li {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .rl-books li {
+      flex-direction: column;
+    }
+  }
+</style>

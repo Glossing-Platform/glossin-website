@@ -1,0 +1,206 @@
+---
+// The sight-word checker from revivelearning.org, rebuilt. A grown-up shows each word; one tap marks it
+// "Knows it", a second tap "Not sure", a third clears it. Nothing is stored or sent anywhere.
+import { SIGHT_WORDS } from "../lib/revive";
+import { u } from "../lib/url";
+
+const grades = Object.entries(SIGHT_WORDS);
+---
+<div class="swc" data-swc data-eval={u("/revive-learning/#evaluation")}>
+  <div class="swc-grades" role="group" aria-label="Word list">
+    {grades.map(([id, g], i) => (
+      <button type="button" class="swc-grade" data-grade={id} aria-pressed={i === 0 ? "true" : "false"}>{g.label}</button>
+    ))}
+  </div>
+  <p class="swc-how">Point to each word and ask your child to read it. Tap once for <strong>Knows it</strong>, twice for <strong>Not sure</strong>, a third time to clear.</p>
+  {grades.map(([id, g], i) => (
+    <ul class="swc-words" data-list={id} hidden={i !== 0}>
+      {g.words.map((w) => (
+        <li><button type="button" class="swc-word" data-word={w} data-state="" aria-label={`${w}: not marked`}>{w}</button></li>
+      ))}
+    </ul>
+  ))}
+  <div class="swc-bar">
+    <button type="button" class="button" data-score>See the result</button>
+    <button type="button" class="swc-reset" data-reset>Start again</button>
+  </div>
+  <div class="swc-result" data-result aria-live="polite"></div>
+  <p class="swc-fine">This is a quick check for home, not a diagnosis. Nothing you tap is saved or sent.</p>
+</div>
+
+<script>
+  import { checkerNote } from "../lib/revive";
+
+  const labels: Record<string, string> = { "": "not marked", knows: "knows it", unsure: "not sure" };
+  const next: Record<string, string> = { "": "knows", knows: "unsure", unsure: "" };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-swc]")) {
+    const result = root.querySelector<HTMLElement>("[data-result]")!;
+    const visibleList = () => root.querySelector<HTMLElement>("[data-list]:not([hidden])")!;
+
+    root.querySelectorAll<HTMLButtonElement>(".swc-grade").forEach((tab) =>
+      tab.addEventListener("click", () => {
+        root.querySelectorAll(".swc-grade").forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+        root.querySelectorAll<HTMLElement>("[data-list]").forEach((l) => (l.hidden = l.dataset.list !== tab.dataset.grade));
+        result.replaceChildren();
+      }),
+    );
+
+    root.querySelectorAll<HTMLButtonElement>(".swc-word").forEach((b) =>
+      b.addEventListener("click", () => {
+        const state = next[b.dataset.state ?? ""];
+        b.dataset.state = state;
+        b.setAttribute("aria-label", `${b.dataset.word}: ${labels[state]}`);
+      }),
+    );
+
+    root.querySelector("[data-reset]")!.addEventListener("click", () => {
+      visibleList().querySelectorAll<HTMLButtonElement>(".swc-word").forEach((b) => {
+        b.dataset.state = "";
+        b.setAttribute("aria-label", `${b.dataset.word}: not marked`);
+      });
+      result.replaceChildren();
+    });
+
+    root.querySelector("[data-score]")!.addEventListener("click", () => {
+      const words = [...visibleList().querySelectorAll<HTMLButtonElement>(".swc-word")];
+      const tested = words.filter((b) => b.dataset.state);
+      const p = document.createElement("p");
+      if (!tested.length) {
+        p.textContent = "Tap some words first: once for Knows it, twice for Not sure.";
+        result.replaceChildren(p);
+        return;
+      }
+      const knows = tested.filter((b) => b.dataset.state === "knows").length;
+      const pct = Math.round((knows / tested.length) * 100);
+      const note = checkerNote(pct);
+      const score = document.createElement("p");
+      score.className = "swc-score";
+      score.textContent = `${knows} of ${tested.length} words known (${pct}%)`;
+      p.textContent = note.text;
+      const parts: HTMLElement[] = [score, p];
+      const unsure = tested.filter((b) => b.dataset.state === "unsure").map((b) => b.dataset.word!);
+      if (unsure.length) {
+        const h = document.createElement("p");
+        h.className = "swc-practice";
+        h.textContent = `Words to practise: ${unsure.join(", ")}`;
+        parts.push(h);
+      }
+      if (note.level !== "strong") {
+        const a = document.createElement("a");
+        a.href = root.dataset.eval!;
+        a.textContent = "Book a free reading evaluation";
+        const wrap = document.createElement("p");
+        wrap.append(a);
+        parts.push(wrap);
+      }
+      result.replaceChildren(...parts);
+    });
+  }
+</script>
+
+<style>
+  .swc {
+    display: grid;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1rem, 3vw, 1.75rem);
+  }
+  .swc-grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .swc-grade {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 2px solid var(--action);
+    background: transparent;
+    color: var(--action);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .swc-grade[aria-pressed="true"] {
+    background: var(--action);
+    color: #ffffff;
+  }
+  .swc-how,
+  .swc-fine {
+    margin: 0;
+    color: var(--muted);
+  }
+  .swc-words {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 0.5rem;
+  }
+  .swc-word {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .swc-word[data-state="knows"] {
+    background: var(--action);
+    border-color: var(--action);
+    color: #ffffff;
+  }
+  .swc-word[data-state="knows"]::after {
+    content: " ✓";
+  }
+  .swc-word[data-state="unsure"] {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--ink);
+  }
+  .swc-word[data-state="unsure"]::after {
+    content: " ?";
+  }
+  .swc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .swc-reset {
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--action);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .swc-result:empty {
+    display: none;
+  }
+  .swc-result {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    background: var(--page);
+    border-left: 6px solid var(--marigold);
+  }
+  .swc-result p {
+    margin: 0;
+  }
+  .swc-score {
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+</style>

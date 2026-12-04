@@ -1,0 +1,173 @@
+---
+// Revive Learning's sight-word booklets and the free sight-word checker. Replaces
+// revivelearning.org/sight_word_landing.html and checkout.html, which will redirect here.
+import Base from "../../layouts/Base.astro";
+import Band from "../../components/Band.astro";
+import FormLink from "../../components/FormLink.astro";
+import SightWordCheck from "../../components/SightWordCheck.astro";
+import { GOOGLE_FORMS } from "../../lib/site";
+import { BOOKLETS, BOOKLET_SECTIONS } from "../../lib/revive";
+import { u } from "../../lib/url";
+---
+<Base title="Sight-word booklets" description="Revive Learning's Pre-K and Kindergarten sight-word booklets, $5.99 each, with QR codes to matching online lessons, and a free sight-word check.">
+  <section class="bk-hero">
+    <div class="inner">
+      <div>
+        <p class="eyebrow"><a href={u("/revive-learning")}>Revive Learning</a> · sight-word booklets</p>
+        <h1>See if your child knows their sight words.</h1>
+        <p class="lede">Take the free check below, then keep practising with a printed booklet. Every section links to the same words online.</p>
+        <div class="bk-actions">
+          <a class="button" href={u("/revive-learning/booklets#check")}>Check their words</a>
+          <a class="bk-link" href={u("/revive-learning/booklets#order")}>Order a booklet →</a>
+        </div>
+      </div>
+      <ul class="bk-covers" aria-label="The booklets">
+        {BOOKLETS.map((b) => (
+          <li><img src={u(b.cover)} alt={`Cover of the ${b.name}`} width="198" height="306" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Band id="check" eyebrow="Free sight-word check" title="Tap the words your child can read." intro="Pick a list, point to each word, and mark it. It takes about five minutes.">
+    <SightWordCheck />
+  </Band>
+
+  <Band tone="tint-sun" eyebrow="Inside every booklet" title="Five sections, one goal.">
+    <ol class="bk-sections">
+      {BOOKLET_SECTIONS.map(([name, text], i) => (
+        <li><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{name}</h3><p>{text}</p></li>
+      ))}
+    </ol>
+  </Band>
+
+  <Band id="order" eyebrow="Order" title="$5.99 a booklet." intro="Pre-K and Kindergarten are available now; 1st and 2nd grade are coming. Tell us which booklet and where to send it, and we'll reply with a secure payment link and shipping details.">
+    <ul class="bk-order">
+      {BOOKLETS.map((b) => (
+        <li>
+          <h3>{b.name}</h3>
+          <p>{b.text}</p>
+          <p class="bk-price">{b.price}</p>
+        </li>
+      ))}
+    </ul>
+    <FormLink href={GOOGLE_FORMS.bookletOrder} label="Order a booklet" />
+  </Band>
+</Base>
+
+<style>
+  .bk-hero {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(36, 22, 18, 0.06) 31px 32px),
+      var(--page);
+    padding: clamp(2.5rem, 6vw, 5rem) 0;
+  }
+  .bk-hero .inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .bk-hero h1 {
+    font-family: var(--display);
+    font-size: clamp(2.3rem, 5.4vw, 4.4rem);
+    line-height: 1.04;
+    margin: 0 0 1rem;
+    max-width: 14ch;
+  }
+  .bk-hero .lede {
+    max-width: 46ch;
+  }
+  .bk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+  .bk-link {
+    font-weight: 700;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .bk-covers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .bk-covers img {
+    aspect-ratio: 277 / 429;
+    object-fit: cover;
+    background: #ffffff;
+    width: min(42vw, 210px);
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 10px 10px 0 var(--marigold);
+    transform: rotate(-5deg);
+  }
+  .bk-covers li + li img {
+    margin-left: -40px;
+    margin-top: 50px;
+    box-shadow: 10px 10px 0 var(--focus);
+    transform: rotate(5deg);
+  }
+  .bk-sections {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .bk-sections li {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    border-top: 3px solid var(--ink);
+    padding-top: 0.75rem;
+  }
+  .bk-sections span {
+    font-family: var(--display);
+    font-size: 2rem;
+    color: var(--sun-ink);
+  }
+  .bk-sections h3,
+  .bk-sections p {
+    margin: 0;
+  }
+  .bk-order {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .bk-order li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .bk-order h3,
+  .bk-order p {
+    margin: 0 0 0.4rem;
+  }
+  .bk-price {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+  @media (max-width: 900px) {
+    .bk-hero .inner,
+    .bk-order {
+      grid-template-columns: 1fr;
+    }
+    .bk-sections {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

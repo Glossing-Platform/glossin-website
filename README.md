@@ -15,6 +15,8 @@ only for the phone menu.
 | `/families` | What a child does, what grown-ups see, safety |
 | `/plans` | Free, Review ($10/month), Review + Live ($20/month); invitation request |
 | `/publishers` | ASL editions: the nine production steps, rights, contact |
+| `/revive-learning` | Revive Learning, the parent company: brands, the workbook loop, booklets, teaching, family quotes, free evaluation |
+| `/revive-learning/booklets` | Sight-word booklets ($5.99), order form and the free sight-word check |
 | `/create` | Creative talent: roles, how it works, certification bonus points, the application (Google Form) |
 | `/capture-days` | Planned community capture days at JCCC |
 | `/about` | Founder, principles, what GLOSSIN is not, contact |

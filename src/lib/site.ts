@@ -141,6 +141,9 @@ export const PRODUCTION_STEPS = [
 export const GOOGLE_FORMS = {
   creatorApplication: "",
   contact: "",
+  // Revive Learning (founder, 2026-12-04): booklet orders and the free reading evaluation.
+  bookletOrder: "",
+  readingEvaluation: "",
 } as const;
 
 // Signed videos for the signing overlay, GLOSSIN tech for every digital book and page.

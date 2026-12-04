@@ -88,3 +88,32 @@ what you'd like to talk about. We reply by email.
 
 Neither form is for children. Families ask for an invitation through the Contact form; the app collects
 children's details later, with a parent's consent.
+
+## Booklet order (`GOOGLE_FORMS.bookletOrder`)
+
+Used on /revive-learning/booklets. Replaces the old "Email us to order" link on revivelearning.org.
+
+1. Your name (short answer, required)
+2. Email (short answer, required, email validation)
+3. Which booklet? (checkboxes, required): Pre-K Sight Word Booklet ($5.99) · Kindergarten Sight Word Booklet ($5.99)
+4. How many of each? (short answer)
+5. Shipping address (paragraph, required)
+6. Anything else? (paragraph)
+
+Confirmation message: "Thank you. We'll email you a secure payment link and shipping details."
+Never ask for card details in the form.
+
+## Free reading evaluation (`GOOGLE_FORMS.readingEvaluation`)
+
+Used on /revive-learning (#evaluation) and by the sight-word check.
+
+1. Parent or guardian name (short answer, required)
+2. Email (short answer, required, email validation)
+3. Phone (short answer, optional)
+4. Child's grade (dropdown, required): Pre-K · K · 1 · 2 · 3 · 4 · 5 · 6
+5. Child's first name or nickname (short answer, optional)
+6. What worries you about their reading? (paragraph)
+7. Best days and times to talk (paragraph)
+8. Would you like the evaluation in ASL? (multiple choice): Yes · No
+
+Confirmation message: "Thank you. We'll email you to set a time."
