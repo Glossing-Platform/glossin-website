@@ -10,9 +10,9 @@
   gap: 0.6rem;
   min-height: 100%;
   padding: 1.25rem 1rem 1rem;
-  color: #dfe3ff;
+  color: #ffd1e3;
   text-align: center;
-  background: radial-gradient(circle at 50% 35%, #2c3aa8 0%, var(--royal-deep) 70%);
+  background: radial-gradient(circle at 50% 35%, #9c1149 0%, #4a0d2b 72%);
 }
 .signer-soon svg {
   width: 56px;
@@ -30,7 +30,7 @@
 .signer-soon-cc {
   margin-top: auto;
   width: 100%;
-  background: rgb(10 14 40 / 0.85);
+  background: rgb(36 22 18 / 0.85);
   color: #ffffff;
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
@@ -54,25 +54,25 @@
 
 /* Audiences reuse the design's three accent fills: Deaf families (sky), hearing families (sun), schools (mint). */
 .audiences > li.aud-deaf {
-  border-top-color: var(--sky);
+  border-top-color: var(--signing);
 }
 .audiences > li.aud-hearing {
   border-top-color: var(--marigold);
 }
 .audiences > li.aud-school {
-  border-top-color: var(--mint);
+  border-top-color: var(--coral);
 }
 .chip-deaf {
-  background: var(--sky-tint);
-  color: var(--sky-ink);
+  background: var(--signing-soft);
+  color: var(--signing);
 }
 .chip-hearing {
   background: var(--sun);
   color: var(--sun-ink);
 }
 .chip-school {
-  background: var(--mint-tint);
-  color: var(--mint-ink);
+  background: var(--sky-tint);
+  color: var(--sky-ink);
 }
 
 /* Plan cards */
@@ -108,15 +108,15 @@
 }
 .band-dark a:hover,
 .band-dark .more a:hover {
-  color: var(--sky-tint);
+  color: var(--marigold);
 }
 
-/* Open Hands: violet always means signing. Signer frames, the ASL bubble and the stand-in use Signing Violet. */
+/* Highlife: hibiscus always means signing. Signer frames, the ASL bubble and the stand-in use Hibiscus. */
 :root {
-  --signing: #5b3fd9;
-  --signing-light: #b4a3ff;
-  --signing-soft: #efeafd;
-  --signer-frame: #2a2350;
+  --signing: #c2185b;
+  --signing-light: #ff7ab0;
+  --signing-soft: #fde4ee;
+  --signer-frame: #4a0d2b;
 }
 .corners {
   border-color: var(--signing);
@@ -128,6 +128,27 @@
   background: var(--signer-frame);
 }
 .signer-soon {
-  background: radial-gradient(circle at 50% 35%, #4a2fc0 0%, var(--signer-frame) 72%);
-  color: #e2dafc;
+  background: radial-gradient(circle at 50% 35%, #9c1149 0%, var(--signer-frame) 72%);
+  color: #ffd1e3;
+}
+
+/* The rhythm stripe: the brand's one fun flourish, along the top of every page. Never behind text or a signer. */
+.rhythm {
+  height: 10px;
+  background: repeating-linear-gradient(115deg, #00703c 0 22px, #ffc72c 22px 44px, #c2185b 44px 66px, #f26b1d 66px 88px);
+}
+
+/* Four steps sit in one row on wide screens and two by two in between, never three plus one alone. */
+.steps.count-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .steps.count-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .steps.count-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
