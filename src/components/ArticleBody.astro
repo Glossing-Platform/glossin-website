@@ -1,0 +1,23 @@
+---
+// One article's text, block by block. Astro escapes every string; only web and mail links become links.
+import type { Block } from "../lib/blog";
+import Run from "./ArticleRun.astro";
+
+interface Props {
+  body: Block[];
+}
+const { body } = Astro.props;
+---
+{body.map((block) =>
+  block.type === "heading" ? (
+    block.level === 2 ? <h2>{block.text}</h2> : <h3>{block.text}</h3>
+  ) : block.type === "list" ? (
+    block.ordered ? (
+      <ol>{block.items.map((item) => <li>{item.map((run) => <Run run={run} />)}</li>)}</ol>
+    ) : (
+      <ul>{block.items.map((item) => <li>{item.map((run) => <Run run={run} />)}</li>)}</ul>
+    )
+  ) : (
+    <p>{block.inlines.map((run) => <Run run={run} />)}</p>
+  )
+)}

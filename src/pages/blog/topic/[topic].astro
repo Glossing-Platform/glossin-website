@@ -1,0 +1,27 @@
+---
+// One topic of the blog: the same list, filtered. One static page per topic that has articles.
+import Base from "../../../layouts/Base.astro";
+import BlogList from "../../../components/BlogList.astro";
+import type { Topic } from "../../../lib/blog";
+import { ARTICLES, TOPICS, articlesFor, usedTopics } from "../../../lib/blog";
+import { u } from "../../../lib/url";
+
+export function getStaticPaths() {
+  return usedTopics(ARTICLES).map((topic) => ({ params: { topic } }));
+}
+const topic = Astro.params.topic as Topic;
+const label = TOPICS[topic];
+---
+<Base title={`${label} · Blog`} description={`Revive Learning articles for parents and teachers about ${label.toLowerCase()}.`}>
+  <section class="blog-head">
+    <div class="inner">
+      <p class="eyebrow"><a href={u("/blog")}>Blog</a> · From <a href={u("/revive-learning")}>Revive Learning</a></p>
+      <h1>{label}</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="inner">
+      <BlogList articles={articlesFor(topic)} current={topic} />
+    </div>
+  </section>
+</Base>

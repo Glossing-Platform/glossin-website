@@ -1,0 +1,22 @@
+---
+// The blog's list view: topic links (plain links, no JavaScript) and the article cards.
+import ArticleCard from "./ArticleCard.astro";
+import type { Article, Topic } from "../lib/blog";
+import { ARTICLES, TOPICS, usedTopics } from "../lib/blog";
+import { u } from "../lib/url";
+
+interface Props {
+  articles: Article[];
+  current?: Topic;
+}
+const { articles, current } = Astro.props;
+---
+<nav class="topic-nav" aria-label="Blog topics">
+  <a href={u("/blog")} aria-current={current ? undefined : "page"}>All articles</a>
+  {usedTopics(ARTICLES).map((t) => (
+    <a href={u(`/blog/topic/${t}`)} aria-current={current === t ? "page" : undefined}>{TOPICS[t]}</a>
+  ))}
+</nav>
+<ul class="post-grid">
+  {articles.map((a) => <ArticleCard article={a} />)}
+</ul>
