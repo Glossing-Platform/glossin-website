@@ -7,6 +7,8 @@ import FormLink from "../../components/FormLink.astro";
 import { GOOGLE_FORMS } from "../../lib/site";
 import { BOOKLETS, FAMILY_QUOTES, REVIVE_BRANDS, REVIVE_RESULTS } from "../../lib/revive";
 import { u } from "../../lib/url";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { ARTICLES } from "../../lib/blog";
 ---
 <Base title="Revive Learning" description="Revive Learning is GLOSSIN's parent company: the stories, sight-word booklets and reading teaching families have trusted since 2014.">
   <section class="hat" aria-labelledby="hat-title">
@@ -88,6 +90,13 @@ import { u } from "../../lib/url";
       <li><h3>Teachers</h3><p>Professional development and live workshops on teaching reading step by step.</p></li>
       <li><h3>Schools and community groups</h3><p>Programs, tutoring support and progress monitoring for your families.</p></li>
     </ul>
+  </Band>
+
+  <Band eyebrow="From our blog" title="Reading ideas for grown-ups." intro="Practical articles for parents and teachers, free to read.">
+    <ul class="post-grid">
+      {ARTICLES.slice(0, 3).map((a) => <ArticleCard article={a} />)}
+    </ul>
+    <p class="blog-more"><a class="button" href={u("/blog")}>All {ARTICLES.length} articles</a></p>
   </Band>
 
   <section class="voices" aria-labelledby="voices-title">

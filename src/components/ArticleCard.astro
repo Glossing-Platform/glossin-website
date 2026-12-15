@@ -1,0 +1,23 @@
+---
+// One article in a list: the whole card is one link to the article.
+import "../styles/blog.css";
+import type { Article } from "../lib/blog";
+import { AUDIENCE_LABEL, TOPICS, gradeRangeLabel } from "../lib/blog";
+import { u } from "../lib/url";
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+---
+<li class="post-card">
+  <a href={u(`/blog/${article.slug}`)}>
+    <p class="post-meta">{AUDIENCE_LABEL[article.audience]} · {gradeRangeLabel(article.gradeMin, article.gradeMax)}</p>
+    <h3>{article.title}</h3>
+    {article.summary && <p class="post-summary">{article.summary}</p>}
+    <p class="post-foot">
+      {article.topics.map((t) => <span class="post-tag">{TOPICS[t]}</span>)}
+      <span class="post-time">{article.readingMinutes} min read</span>
+    </p>
+  </a>
+</li>

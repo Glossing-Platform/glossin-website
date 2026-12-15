@@ -1,0 +1,22 @@
+---
+// One run of article text: plain, bold, italic, or a link to another website (opens in a new tab).
+import type { Inline } from "../lib/blog";
+import { safeHref } from "../lib/blog";
+
+interface Props {
+  run: Inline;
+}
+const { run } = Astro.props;
+const href = safeHref(run.href);
+---
+{href ? (
+  <a href={href} target="_blank" rel="noopener noreferrer">{run.bold ? <strong>{run.text}</strong> : run.italic ? <em>{run.text}</em> : run.text}</a>
+) : run.bold && run.italic ? (
+  <strong><em>{run.text}</em></strong>
+) : run.bold ? (
+  <strong>{run.text}</strong>
+) : run.italic ? (
+  <em>{run.text}</em>
+) : (
+  run.text
+)}
