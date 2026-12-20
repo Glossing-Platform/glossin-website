@@ -1,21 +1,4 @@
 ---
-// The GLOSSIN blog: Revive Learning's articles for parents and teachers (user, 2026-12-14).
-import Base from "../../layouts/Base.astro";
-import BlogList from "../../components/BlogList.astro";
-import { ARTICLES } from "../../lib/blog";
-import { u } from "../../lib/url";
+import Forward from "../../components/Forward.astro";
 ---
-<Base title="Blog" description="Articles from Revive Learning for parents and teachers: early reading, reading at home, baby sign language, reluctant readers, comics and culture.">
-  <section class="blog-head">
-    <div class="inner">
-      <p class="eyebrow">From <a href={u("/revive-learning")}>Revive Learning</a></p>
-      <h1>Reading ideas for grown-ups.</h1>
-      <p class="intro">Practical articles for parents and teachers, written by our team: reading with babies, teaching sign language, helping a child who doesn't want to read, and choosing books that show every child.</p>
-    </div>
-  </section>
-  <section class="band">
-    <div class="inner">
-      <BlogList articles={ARTICLES} />
-    </div>
-  </section>
-</Base>
+<Forward to="https://revivelearning.org/resources.html#articles" title="Revive Learning articles" />
