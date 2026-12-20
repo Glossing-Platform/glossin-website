@@ -1,47 +1,12 @@
 ---
-// One blog article. The words are Revive Learning's, kept exactly as written in the Parents & Teacher Corner.
-import "../../styles/blog.css";
-import Base from "../../layouts/Base.astro";
-import ArticleBody from "../../components/ArticleBody.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
-import type { Article } from "../../lib/blog";
-import { ARTICLES, AUDIENCE_LABEL, TOPICS, gradeRangeLabel, relatedTo } from "../../lib/blog";
-import { u } from "../../lib/url";
+// Every article now lives on the Revive Learning blog under the same slug.
+import Forward from "../../components/Forward.astro";
+import { ARTICLES } from "../../lib/blog";
 
 export function getStaticPaths() {
-  return ARTICLES.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+  return ARTICLES.map((article) => ({ params: { slug: article.slug }, props: { title: article.title } }));
 }
-const { article } = Astro.props as { article: Article };
-const related = relatedTo(article);
+const { slug } = Astro.params;
+const { title } = Astro.props;
 ---
-<Base title={article.title} description={article.summary || `${article.title}: an article from Revive Learning.`}>
-  <article class="post">
-    <header class="post-head">
-      <p class="eyebrow"><a href={u("/blog")}>← All articles</a></p>
-      <h1>{article.title}</h1>
-      <p class="post-byline">
-        <span>From <a href={u("/revive-learning")}>Revive Learning</a></span>
-        <span aria-hidden="true">·</span>
-        <span>{article.readingMinutes} min read</span>
-        <span aria-hidden="true">·</span>
-        <span>{AUDIENCE_LABEL[article.audience]}</span>
-        <span aria-hidden="true">·</span>
-        <span>{gradeRangeLabel(article.gradeMin, article.gradeMax)}</span>
-      </p>
-      <p class="post-foot">
-        {article.topics.map((t) => <a class="post-tag" href={u(`/blog/topic/${t}`)}>{TOPICS[t]}</a>)}
-      </p>
-    </header>
-    <div class="post-body">
-      <ArticleBody body={article.body} />
-    </div>
-  </article>
-  {related.length > 0 && (
-    <section class="band tint-sun" aria-labelledby="more-title">
-      <div class="inner">
-        <h2 id="more-title">Keep reading</h2>
-        <ul class="post-grid">{related.map((a) => <ArticleCard article={a} />)}</ul>
-      </div>
-    </section>
-  )}
-</Base>
+<Forward to={`https://revivelearning.org/blog/${slug}.html`} title={title} />
